@@ -280,6 +280,20 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes endingBurstIn{from{transform:scale(.5);letter-spacing:.8em;opacity:0}to{transform:scale(1);letter-spacing:.3em;opacity:1}}
 @media(prefers-reduced-motion:reduce){.cinematic-ending,.ending-card,.ending-burst,.ending-card:before,.ending-card:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none}}
 
+
+/* Slow, visible two-panel royal curtain reveal */
+#invitation.show{animation:reveal 1.2s ease both!important;clip-path:none!important}
+.invitation-opening{animation:reveal 1.2s ease both!important}
+.curtain-stage{position:fixed;inset:0;z-index:990;display:flex;overflow:hidden;pointer-events:none;perspective:1200px}
+.curtain-panel{position:relative;width:50%;height:100%;flex:0 0 50%;background:repeating-linear-gradient(90deg,#8e1e2c 0,#a52a38 7%,#741522 14%,#b53a45 21%,#7e1826 29%);box-shadow:inset 0 0 38px #3d0710,inset -12px 0 22px #e8bd6255;transition:transform 5.4s cubic-bezier(.62,0,.25,1);will-change:transform}
+.curtain-panel:before{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#b98b3b,#fff0b3,#8e6425);opacity:.9}
+.curtain-panel.left:before{right:0}.curtain-panel.right:before{left:0}
+.curtain-panel:after{content:"❧   ✿   ❧";position:absolute;top:45%;color:#f4d58a;font-size:clamp(20px,4vw,38px);text-shadow:0 2px 8px #4b1018;writing-mode:vertical-rl;letter-spacing:.35em;opacity:.9}
+.curtain-panel.left:after{right:22px}.curtain-panel.right:after{left:22px;transform:rotate(180deg)}
+.curtain-stage.open .curtain-panel.left{transform:translateX(-101%)}
+.curtain-stage.open .curtain-panel.right{transform:translateX(101%)}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}}
+
 </style>
 </head>
 <body><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -407,10 +421,12 @@ document.getElementById("openInvite").addEventListener("click",()=>{
  setTimeout(()=>{
   document.getElementById("welcome").style.display="none";
   flowerShower();whitePetalShower();
+  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
   const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
   const audio=document.getElementById("weddingAudio");
   audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);
+  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
  },1250);
 });
 
