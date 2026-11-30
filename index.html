@@ -235,8 +235,8 @@ section>* , .hero>*{position:relative;z-index:1}
 .envelope-transition.hide{opacity:0;pointer-events:none}
 .envelope-art{position:relative;width:min(78vw,360px);height:220px;filter:drop-shadow(0 16px 24px #80602b33);animation:envelopeRise .5s ease both}
 .envelope-back{position:absolute;inset:0;border:2px solid #c6a45e;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f0e2c5);}
-.envelope-letter{position:absolute;left:9%;right:9%;bottom:14px;height:76%;border:1px solid #d5b66e;background:#fffdf7;border-radius:5px;display:grid;place-items:center;color:#805b20;font:22px Georgia,serif;animation:letterLift 1.25s .32s cubic-bezier(.2,.75,.25,1) both;}
-.envelope-flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#f8edda,#e6d1a5);border:2px solid #c6a45e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:flapOpen 1s .12s cubic-bezier(.2,.7,.2,1) forwards;z-index:2;}
+.envelope-letter{position:absolute;left:9%;right:9%;bottom:14px;height:76%;border:1px solid #d5b66e;background:#fffdf7;border-radius:5px;display:grid;place-items:center;color:#805b20;font:22px Georgia,serif;animation:letterLift 1.25s .2s ease both;}
+.envelope-flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#f8edda,#e6d1a5);border:2px solid #c6a45e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:flapOpen .9s .15s ease-in forwards;z-index:2;}
 @keyframes envelopeRise{from{transform:translateY(18px) scale(.92);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes flapOpen{to{transform:rotateX(180deg);opacity:.25}}
 @keyframes letterLift{0%{transform:translateY(0)}70%,100%{transform:translateY(-28px)}}
@@ -293,8 +293,7 @@ section>* , .hero>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}}
 
 
-/* Added royal interaction pack: 3D wax seal, cursor sparkles, rotating mandala and celebrations */
-}
+/* Added royal interaction pack: cursor sparkles, rotating mandala and celebrations */
 #royalMandala{position:fixed;z-index:2;left:50%;top:50%;width:min(88vw,680px);height:min(88vw,680px);transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 2s ease;filter:drop-shadow(0 0 12px #d6ae5b55)}
 #invitation.show~#royalMandala{opacity:.075}
 #royalMandala:before,#royalMandala:after{content:"✺  ❀  ✧  ❦  ✧  ❀  ✺";position:absolute;inset:0;display:grid;place-items:center;border:1px solid #b88935;border-radius:50%;color:#a77b2b;font-size:clamp(28px,6vw,54px);letter-spacing:.12em;animation:mandalaOrbit 46s linear infinite}
@@ -310,30 +309,6 @@ section>* , .hero>*{position:relative;z-index:1}
 #fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1002;pointer-events:none;opacity:0;transition:opacity .8s}
 #fireworksCanvas.active{opacity:1}
 @media(prefers-reduced-motion:reduce){#royalMandala:before,#royalMandala:after,.cursor-spark,.cannon-flower,.event-flower{animation:none!important}}
-
-
-/* Sacred wedding mandap scene */
-.mandap-experience{position:relative;isolation:isolate;overflow:hidden;padding:54px 16px 62px;text-align:center;background:radial-gradient(ellipse at 50% 68%,#ffe8a3 0,transparent 34%),linear-gradient(180deg,#fffaf0,#f4e8d0)!important}
-.mandap-experience:before{content:"";position:absolute;inset:14px;border:1px solid #d2ad60;pointer-events:none;z-index:-1}
-.mandap-scene{position:relative;width:min(100%,620px);height:330px;margin:22px auto 8px;perspective:900px}
-.mandap-drape{position:absolute;left:13%;right:13%;top:14px;height:82px;border:2px solid #c49b4c;border-bottom:0;border-radius:50% 50% 8px 8px;background:repeating-linear-gradient(90deg,#9b2635 0 12px,#c34b50 16px,#7e1c2a 25px);box-shadow:inset 0 8px 20px #f4c96b66,0 8px 15px #805b2033;transform:rotateX(-8deg)}
-.mandap-drape:after{content:"❀　❦　❀　❦　❀";position:absolute;left:0;right:0;bottom:8px;color:#ffe7a0;font-size:22px;text-shadow:0 0 8px #fff0b5}
-.mandap-post{position:absolute;top:76px;bottom:28px;width:28px;border:2px solid #d9b86c;border-radius:12px 12px 3px 3px;background:linear-gradient(90deg,#8c5b22,#f8e4a0 35%,#b78331 68%,#fff0b6);box-shadow:0 5px 12px #805b2033}
-.mandap-post:before{content:"";position:absolute;top:-12px;left:-10px;width:44px;height:18px;border-radius:50%;background:linear-gradient(#fff1b9,#b88935);border:1px solid #d9b86c}
-.mandap-post.left{left:15%}.mandap-post.right{right:15%}
-.mandap-backdrop{position:absolute;left:19%;right:19%;top:92px;bottom:28px;border:1px solid #d4b66f;background:linear-gradient(135deg,#fff9e9dd,#f3dfb4bb);box-shadow:inset 0 0 30px #d6ae5b55}
-.mandap-garland{position:absolute;top:93px;left:22%;right:22%;color:#b88935;font-size:22px;letter-spacing:.22em;animation:garlandSway 3s ease-in-out infinite alternate}
-.mandap-firepit{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:118px;height:50px;border:3px solid #bd8b39;border-radius:8px 8px 28px 28px;background:linear-gradient(180deg,#fff0b8,#c48b36);box-shadow:0 0 25px #ffc64f88}
-.mandap-flame{position:absolute;bottom:54px;left:50%;width:30px;height:52px;transform:translateX(-50%);border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8c7 0 12%,#ffbd35 34%,#f36a19 62%,transparent 70%);filter:drop-shadow(0 0 12px #ffad27);animation:holyFlame .65s ease-in-out infinite alternate}
-.mandap-flame:before,.mandap-flame:after{content:"";position:absolute;bottom:0;width:20px;height:36px;border-radius:55% 45% 55% 45%;background:linear-gradient(#fff2a5,#f68b20 65%,transparent);transform-origin:bottom;animation:holyFlame .5s ease-in-out infinite alternate-reverse}
-.mandap-flame:before{left:-12px;transform:rotate(-19deg)}.mandap-flame:after{right:-12px;transform:rotate(19deg)}
-.mandap-glow{position:absolute;bottom:2px;left:50%;width:210px;height:90px;transform:translateX(-50%);background:radial-gradient(ellipse,#ffcc5c66,transparent 70%);filter:blur(8px);animation:fireGlow 1.5s ease-in-out infinite alternate}
-.mandap-caption{color:#805b20;font-size:15px;letter-spacing:.05em}
-@keyframes holyFlame{from{transform:translateX(-50%) scale(.88) rotate(-4deg)}to{transform:translateX(-50%) scale(1.12) rotate(5deg)}}
-@keyframes fireGlow{from{opacity:.55;scale:.9}to{opacity:1;scale:1.12}}
-@keyframes garlandSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-@media(max-width:560px){.mandap-scene{height:265px}.mandap-post{bottom:18px}.mandap-backdrop{bottom:18px}.mandap-firepit{bottom:10px;transform:translateX(-50%) scale(.85)}.mandap-flame{bottom:48px;scale:.85}.mandap-drape{left:9%;right:9%}}
-@media(prefers-reduced-motion:reduce){.mandap-flame,.mandap-glow,.mandap-garland{animation:none!important}}
 
 </style>
 </head>
@@ -357,7 +332,7 @@ section>* , .hero>*{position:relative;z-index:1}
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
-  <div class="names name-reveal delay">Harsh Annu</div>
+  <div class="names name-reveal delay">Harsh <span class="heart">♥</span> Annu</div>
   <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
   <div class="date wedding-date-highlight"><span class="date-label">SAVE THE DATE</span><strong>14 MARCH 2027</strong><span>14 मार्च 2027</span></div>
  </header>
@@ -424,21 +399,6 @@ section>* , .hero>*{position:relative;z-index:1}
   </div>
  </section>
 
-
- <section id="mandap" class="mandap-experience">
-  <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">शुभ विवाह मंडप</h2>
-  <div class="section-sub">A SACRED MOMENT OF LOVE & BLESSINGS</div>
-  <div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
-  <div class="mandap-scene" role="img" aria-label="फूलों और सुनहरी रोशनी से सजा विवाह मंडप, बीच में पवित्र अग्नि">
-   <div class="mandap-drape"></div><div class="mandap-backdrop"></div>
-   <div class="mandap-post left"></div><div class="mandap-post right"></div>
-   <div class="mandap-garland">❀　❦　❀　❦　❀</div>
-   <div class="mandap-glow"></div><div class="mandap-flame"></div><div class="mandap-firepit"></div>
-  </div>
-  <p class="mandap-caption">पवित्र अग्नि के साक्षी में, दो दिलों का नया सफ़र ❤️</p>
- </section>
-
  <section id="location"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">बारात का गंतव्य</h2><div class="section-sub">BARAAT DESTINATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="map"><h3 style="color:#805b20;font-weight:500">Bablu Chanda Marriage Hall</h3>
@@ -451,12 +411,12 @@ section>* , .hero>*{position:relative;z-index:1}
  <footer class="thankyou cinematic-ending">
   <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <div class="ending-card">
-   <div class="ending-burst" aria-hidden="true">✦　✧　✦</div>
+   <div class="ending-burst" aria-hidden="true">✦　❀　✧</div>
    <div class="ornament">❀ ❦ ❀</div>
    <div class="ending-monogram">H <span>♡</span> A</div>
    <h2 style="font-weight:500;color:#805b20">धन्यवाद</h2>
    <p style="color:#66502e;line-height:1.9">आपका स्नेह, आशीर्वाद और शुभकामनाएँ हमारे लिए अनमोल हैं।<br>सादर आमंत्रित • With love and blessings</p>
-   <div class="ending-names">Harsh Annu</div>
+   <div class="ending-names">Harsh ♡ Annu</div>
    <div class="ornament">❀ ❦ ❀</div>
   </div>
  </footer>
@@ -615,7 +575,7 @@ document.querySelectorAll('.timeline .event').forEach(el=>{if(eventFlowerObserve
  }
  function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018*devicePixelRatio;p.vx*=.992;p.vy*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 95% 68%)`;ctx.shadowBlur=12*devicePixelRatio;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
   if(Date.now()<stopAt){if(Math.random()<.095)burst();raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);canvas.classList.remove('active');particles=[];cancelAnimationFrame(raf);}}
- function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+11500;for(let i=0;i<5;i++)setTimeout(burst,i*380);frame();}
+ function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+11500;for(let i=0;i<5;i++)setTimeout(burst,i*380);frame();launchFlowerCannons(70);}
  const footer=document.querySelector('.cinematic-ending');if(footer&&'IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){finale();obs.disconnect();}},{threshold:.25});obs.observe(footer);}
 })();
 
