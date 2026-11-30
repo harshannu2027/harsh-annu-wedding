@@ -461,18 +461,30 @@ section>* , .hero>*{position:relative;z-index:1}
 #invitation:after{content:"❀　　　　　　　　　❀　　　　　　　　　❀";position:absolute;z-index:-1;top:24px;left:0;right:0;text-align:center;color:#b88b3b55;font-size:clamp(18px,4vw,28px);letter-spacing:.25em;pointer-events:none}
 #invitation>.hero,#invitation>section,#invitation>footer{position:relative;background-color:transparent}
 .hero{background:linear-gradient(180deg,#fffaf0b8,#f8efdcc9 75%,#fffaf0b8)!important}
-.gold-mandala-stage{width:min(78vw,340px);height:min(78vw,340px);max-height:340px;margin:12px auto 22px;position:relative;display:grid;place-items:center;isolation:isolate;filter:drop-shadow(0 5px 18px #b8893566)}
-.gold-mandala{position:absolute;inset:0;display:grid;place-items:center;color:#bd913d;line-height:1;text-shadow:0 0 9px #f4d78b,0 0 22px #c49a4d88;transform-origin:center}
-.halo-one{font-size:clamp(210px,58vw,320px);animation:mandalaTurn 34s linear infinite}
-.halo-two{font-size:clamp(165px,46vw,255px);color:#d4ad5d;animation:mandalaTurnReverse 24s linear infinite}
-.halo-three{font-size:clamp(118px,34vw,190px);color:#a97928;animation:mandalaTurn 17s linear infinite}
-.mandala-center{position:relative;z-index:2;width:66px;height:66px;border:1px solid #c69a45;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fffef5,#f0dcae);color:#94651e;font-size:31px;box-shadow:0 0 0 6px #fff8e577,0 0 26px #d7ad5d99}
-@keyframes mandalaTurn{to{transform:rotate(360deg)}}
-@keyframes mandalaTurnReverse{to{transform:rotate(-360deg)}}
+/* Three-dimensional layered golden mandala */
+.gold-mandala-stage{width:min(78vw,340px);height:min(78vw,340px);max-height:340px;margin:12px auto 22px;position:relative;display:grid;place-items:center;isolation:isolate;perspective:850px;transform-style:preserve-3d;filter:drop-shadow(0 8px 22px #b8893577)}
+.gold-mandala-stage:before,.gold-mandala-stage:after{content:"";position:absolute;inset:7%;border:1px solid #c79d4d99;border-radius:50%;box-shadow:0 0 16px #e3c77c66,inset 0 0 16px #d9b86644;transform:rotateX(66deg);pointer-events:none}
+.gold-mandala-stage:after{inset:16%;border-style:dashed;border-width:2px;transform:rotateX(66deg) rotateZ(18deg)}
+.gold-mandala{position:absolute;inset:0;display:grid;place-items:center;color:#bd913d;line-height:1;text-shadow:0 0 9px #f4d78b,0 0 22px #c49a4d88;transform-origin:center;transform-style:preserve-3d;backface-visibility:visible}
+.halo-one{font-size:clamp(210px,58vw,320px);animation:mandala3DOne 28s linear infinite}
+.halo-two{font-size:clamp(165px,46vw,255px);color:#d4ad5d;animation:mandala3DTwo 21s linear infinite}
+.halo-three{font-size:clamp(118px,34vw,190px);color:#a97928;animation:mandala3DThree 15s linear infinite}
+.mandala-center{position:relative;z-index:2;width:66px;height:66px;border:1px solid #c69a45;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fffef5,#f0dcae);color:#94651e;font-size:31px;box-shadow:0 0 0 6px #fff8e577,0 0 26px #d7ad5d99,0 0 48px #e8c76d77;transform:translateZ(28px)}
+@keyframes mandala3DOne{0%{transform:rotateX(58deg) rotateY(0deg) rotateZ(0deg)}50%{transform:rotateX(72deg) rotateY(180deg) rotateZ(180deg)}100%{transform:rotateX(58deg) rotateY(360deg) rotateZ(360deg)}}
+@keyframes mandala3DTwo{from{transform:rotateX(68deg) rotateY(0deg) rotateZ(360deg)}to{transform:rotateX(52deg) rotateY(-360deg) rotateZ(0deg)}}
+@keyframes mandala3DThree{from{transform:rotateX(58deg) rotateY(0deg) rotateZ(0deg)}to{transform:rotateX(78deg) rotateY(360deg) rotateZ(-360deg)}}
+/* Hanging marigold and jasmine toran across the invitation header */
+.floral-toran{position:relative;z-index:4;height:clamp(66px,13vw,100px);margin:0 -10px 8px;pointer-events:none;filter:drop-shadow(0 4px 5px #9c702b33)}
+.toran-band{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;overflow:hidden;border-top:3px double #b88a37;border-bottom:2px solid #c99c4c;border-radius:0 0 50% 50%;background:linear-gradient(180deg,#f7e6b8cc,#d5ad5a88);color:#a87827;font-size:clamp(15px,3vw,23px);letter-spacing:.12em;text-shadow:0 1px 2px #fff7d5}
+.toran-drops{position:absolute;top:18px;left:4%;right:4%;display:flex;justify-content:space-around;align-items:flex-start}
+.toran-drops span{position:relative;display:flex;flex-direction:column;align-items:center;color:#b98a36;font-size:clamp(16px,3vw,23px);line-height:1;animation:toranSway 3.4s ease-in-out infinite;transform-origin:top center}
+.toran-drops span:nth-child(even){animation-delay:-1.4s}.toran-drops span:nth-child(3n){animation-delay:-2.2s}
+.toran-drops i{display:block;margin-top:2px;padding:0 3px;color:#b78b3b;font-style:normal;font-size:clamp(11px,2.2vw,16px);line-height:1.05;text-align:center;text-shadow:0 1px 3px #fff}
+@keyframes toranSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .name-heart{display:inline-block;color:#c43f54;margin:0 .12em;text-shadow:0 0 5px #ff9aa8,0 0 13px #ed617b,0 0 28px #ff8da4;animation:nameHeartGlow 1.25s ease-in-out infinite;vertical-align:middle}
 @keyframes nameHeartGlow{0%,100%{transform:scale(.94);filter:brightness(.95);text-shadow:0 0 5px #ff9aa8,0 0 13px #ed617b,0 0 22px #ff8da4}50%{transform:scale(1.22);filter:brightness(1.3);text-shadow:0 0 8px #fff,0 0 18px #ff6f91,0 0 36px #f33e6c}}
-@media(max-width:560px){.gold-mandala-stage{width: min(76vw,285px);height:min(76vw,285px)}.mandala-center{width:54px;height:54px;font-size:25px}}
-@media(prefers-reduced-motion:reduce){.halo-one,.halo-two,.halo-three,.name-heart{animation:none!important}}
+@media(max-width:560px){.gold-mandala-stage{width:min(76vw,285px);height:min(76vw,285px)}.mandala-center{width:54px;height:54px;font-size:25px}.floral-toran{margin-left:-6px;margin-right:-6px;height:72px}.toran-drops{left:1%;right:1%}}
+@media(prefers-reduced-motion:reduce){.halo-one,.halo-two,.halo-three,.name-heart,.toran-drops span{animation:none!important}}
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -488,6 +500,12 @@ section>* , .hero>*{position:relative;z-index:1}
 </div>
 
 <main id="invitation">
+  <div class="floral-toran" aria-hidden="true">
+    <div class="toran-band">✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿</div>
+    <div class="toran-drops">
+      <span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span>
+    </div>
+  </div>
   <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
   <div class="goldline"></div>
   <div class="monogram" aria-label="Harsh and Annu">H <span>♥</span> A</div>
