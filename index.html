@@ -26,7 +26,7 @@ button,a{font:inherit}
 .primary:active{transform:scale(.98)}
 .hint{font:12px Arial,sans-serif;color:#80612f;margin-top:15px}
 #invitation{display:none}
-#invitation.show{display:block;animation:reveal 1s ease both,curtainOpen 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:center top;will-change:clip-path,opacity}
+#invitation.show{display:block;animation:reveal 1s ease both;transform-origin:center top;will-change:clip-path,opacity}
 .hero{text-align:center;padding:65px 18px 48px;background:radial-gradient(ellipse at top,#ffffff,#f6ecd9 72%);position:relative}
 .hero h1{font-size:clamp(44px,10vw,76px);font-weight:500;color:#805b20;margin:14px 0}
 .hero .names{font-size:clamp(34px,8vw,58px);color:#65491b}
@@ -200,7 +200,7 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes photoKenBurns{from{transform:scale(1)}to{transform:scale(1.055)}}
 .count-wrap{animation:countGlow 3s ease-in-out infinite, countPulse 5s ease-in-out infinite;}
 @keyframes countPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.white-petal,.photo-slideshow img,.hero .names,.count-wrap{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.white-petal,.hero .names,.count-wrap{animation:none!important}}
 
 
 /* Selected additions: diya flame, highlighted wedding date, grand closing */
@@ -230,16 +230,6 @@ section>* , .hero>*{position:relative;z-index:1}
 .sparkle{position:fixed;z-index:7;pointer-events:none;color:#c9a34e;text-shadow:0 0 8px #f6dfa0;animation:sparkleDrift 7s linear infinite;opacity:0}
 .invitation-opening{will-change:clip-path,opacity}
 
-/* Royal envelope overlay: appears only after the guest taps to open */
-.envelope-transition{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffefa 0%,#f6ecd8 72%,#e8d5ad 100%);opacity:1;transition:opacity .45s ease;}
-.envelope-transition.hide{opacity:0;pointer-events:none}
-.envelope-art{position:relative;width:min(78vw,360px);height:220px;filter:drop-shadow(0 16px 24px #80602b33);animation:envelopeRise .5s ease both}
-.envelope-back{position:absolute;inset:0;border:2px solid #c6a45e;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f0e2c5);}
-.envelope-letter{position:absolute;left:9%;right:9%;bottom:14px;height:76%;border:1px solid #d5b66e;background:#fffdf7;border-radius:5px;display:grid;place-items:center;color:#805b20;font:22px Georgia,serif;animation:letterLift 1.25s .32s cubic-bezier(.2,.75,.25,1) both;}
-.envelope-flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#f8edda,#e6d1a5);border:2px solid #c6a45e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:flapOpen 1s .12s cubic-bezier(.2,.7,.2,1) forwards;z-index:2;}
-@keyframes envelopeRise{from{transform:translateY(18px) scale(.92);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-@keyframes flapOpen{to{transform:rotateX(180deg);opacity:.25}}
-@keyframes letterLift{0%{transform:translateY(0)}70%,100%{transform:translateY(-28px)}}
 /* Decorative corner ornaments and cinematic footer reveal */
 .hero .floral-corner,.thankyou .floral-corner{font-size:34px;opacity:.82;animation:cornerGlimmer 4s ease-in-out infinite alternate}
 .hero .floral-corner.tr,.thankyou .floral-corner.tr{animation-delay:-2s}
@@ -254,10 +244,10 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes monogramPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 5px #fff8e8,0 0 18px #c7a45b55}50%{transform:scale(1.06);box-shadow:0 0 0 7px #fff8e8,0 0 28px #c7a45baa}}
 @keyframes mandalaSpin{to{transform:translateX(-50%) rotate(360deg)}}
 @keyframes sparkleDrift{0%{opacity:0;transform:translateY(0) scale(.6) rotate(0)}15%,75%{opacity:.8}100%{opacity:0;transform:translateY(100vh) scale(1.2) rotate(180deg)}}
-@keyframes curtainOpen{0%{clip-path:inset(0 48% 0 48%);opacity:.2}100%{clip-path:inset(0 0 0 0);opacity:1}}
+100%{clip-path:inset(0 0 0 0);opacity:1}}
 @keyframes blessingReveal{from{opacity:0;transform:translateY(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @keyframes venuePulse{0%,100%{box-shadow:0 0 8px #c7a45b55}50%{box-shadow:0 0 22px #c7a45baa}}
-@media(prefers-reduced-motion:reduce){.monogram,.mandap:before,.sparkle,.family-blessing,.map .btn,.envelope-flap,.envelope-letter,.envelope-art,.thankyou,.hero .floral-corner{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.monogram,.mandap:before,.sparkle,.family-blessing,.map .btn,.thankyou,.hero .floral-corner{animation:none!important;transition:none!important}}
 
 
 /* Strong cinematic closing: card rises, blooms and settles into view */
@@ -277,20 +267,6 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes endingSpark{0%,100%{opacity:.45;text-shadow:0 0 2px #e3c77e}50%{opacity:1;text-shadow:0 0 16px #d3a94f}}
 @keyframes endingBurstIn{from{transform:scale(.5);letter-spacing:.8em;opacity:0}to{transform:scale(1);letter-spacing:.3em;opacity:1}}
 @media(prefers-reduced-motion:reduce){.cinematic-ending,.ending-card,.ending-burst,.ending-card:before,.ending-card:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none}}
-
-
-/* Slow, visible two-panel royal curtain reveal */
-#invitation.show{animation:reveal 1.2s ease both!important;clip-path:none!important}
-.invitation-opening{animation:reveal 1.2s ease both!important}
-.curtain-stage{position:fixed;inset:0;z-index:990;display:flex;overflow:hidden;pointer-events:none;perspective:1200px}
-.curtain-panel{position:relative;width:50%;height:100%;flex:0 0 50%;background:repeating-linear-gradient(90deg,#8e1e2c 0,#a52a38 7%,#741522 14%,#b53a45 21%,#7e1826 29%);box-shadow:inset 0 0 38px #3d0710,inset -12px 0 22px #e8bd6255;transition:transform 5.4s cubic-bezier(.62,0,.25,1);will-change:transform}
-.curtain-panel:before{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#b98b3b,#fff0b3,#8e6425);opacity:.9}
-.curtain-panel.left:before{right:0}.curtain-panel.right:before{left:0}
-.curtain-panel:after{content:"❧   ✿   ❧";position:absolute;top:45%;color:#f4d58a;font-size:clamp(20px,4vw,38px);text-shadow:0 2px 8px #4b1018;writing-mode:vertical-rl;letter-spacing:.35em;opacity:.9}
-.curtain-panel.left:after{right:22px}.curtain-panel.right:after{left:22px;transform:rotate(180deg)}
-.curtain-stage.open .curtain-panel.left{transform:translateX(-101%)}
-.curtain-stage.open .curtain-panel.right{transform:translateX(101%)}
-@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}}
 
 
 /* Added royal interaction pack: 3D wax seal, cursor sparkles, rotating mandala and celebrations */
@@ -378,7 +354,7 @@ section>* , .hero>*{position:relative;z-index:1}
  </section>
 
  <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><div class="frame photo-slideshow"><img id="gallerySlide" src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
+  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
  </section>
 
  <section id="music"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
@@ -473,17 +449,13 @@ function updateCountdown(){
 updateCountdown();setInterval(updateCountdown,1000);
 
 document.getElementById("openInvite").addEventListener("click",()=>{
- const overlay=document.createElement("div");overlay.className="envelope-transition";overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';document.body.appendChild(overlay);
- setTimeout(()=>{
-  document.getElementById("welcome").style.display="none";
-  flowerShower();whitePetalShower();launchFlowerCannons(46);
-  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
-  const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
-  const audio=document.getElementById("weddingAudio");
-  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
- },1250);
+ document.getElementById("welcome").style.display="none";
+ flowerShower();whitePetalShower();launchFlowerCannons(46);
+ const invitation=document.getElementById("invitation");
+ invitation.classList.add("show");
+ const audio=document.getElementById("weddingAudio");
+ audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
+ window.scrollTo(0,0);
 });
 
 
@@ -524,29 +496,6 @@ if("IntersectionObserver" in window){
   if(entry.isIntersecting){entry.target.classList.add("revealed");photoObserver.unobserve(entry.target);}
  }),{threshold:.18});photoObserver.observe(photoFrame);
 }else{photoFrame.classList.add("revealed");}
-
-// Automatic couple photo slideshow: change image every 4 seconds
-const galleryPhotos=[
- "harsh-annu-photo.jpg",
- "harsh-annu-photo-2.jpg",
- "harsh-annu-photo-3.jpg",
- "harsh-annu-photo-4.jpg"
-];
-const galleryImage=document.getElementById("gallerySlide");
-let galleryIndex=0;
-// Preload all gallery images so transitions stay smooth
- galleryPhotos.slice(1).forEach(src=>{const preload=new Image();preload.src=src;});
-setInterval(()=>{
- if(!galleryImage || galleryPhotos.length<2)return;
- galleryImage.classList.add("slide-fade");
- setTimeout(()=>{
-  galleryIndex=(galleryIndex+1)%galleryPhotos.length;
-  galleryImage.src=galleryPhotos[galleryIndex];
-  galleryImage.onload=()=>galleryImage.classList.remove("slide-fade");
-  // If an image fails to load, keep the previous display from remaining faded
-  galleryImage.onerror=()=>galleryImage.classList.remove("slide-fade");
- },650);
-},4000);
 
 // Flower shower when the invitation opens
 function flowerShower(){
