@@ -3,39 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#26070b">
-<title>Harsh & Annu | Royal Wedding Invitation</title>
+<meta name="theme-color" content="#fffaf0">
+<title>Harsh & Annu | Royal Ivory & Gold Wedding Invitation</title>
 <style>
-:root{--wine:#26070b;--wine2:#4b0d17;--gold:#e7bd62;--gold2:#ffe9ad;--cream:#fff3d6}
+:root{--wine:#fffaf0;--wine2:#f1e4c9;--gold:#b88935;--gold2:#805b20;--cream:#4c391f;--ink:#4c391f;--ivory:#fffaf0;--ivory2:#f4ead7}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--wine);color:var(--cream);font-family:Georgia,"Noto Serif Devanagari",serif}
+body{margin:0;background:linear-gradient(180deg,#fffdf7 0%,#f7eedf 52%,#fffaf0 100%);color:var(--ink);font-family:Georgia,"Noto Serif Devanagari",serif}
 body:before,body:after{content:"";position:fixed;inset:7px;z-index:20;pointer-events:none;border:1px solid #e7bd62;box-shadow:inset 0 0 10px #e7bd6233;animation:borderGlow 3.5s ease-in-out infinite}
 body:after{inset:13px;border-color:#ffe9ad77;animation-direction:alternate-reverse}
 button,a{font:inherit}
 .goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto;max-width:520px}
-.landing{min-height:100svh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#762a22 0,#401018 43%,#1b0509 100%)}
+.landing{min-height:100svh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#ffffff 0,#fffaf0 55%,#efe2c7 100%)}
 .landing:before,.landing:after{content:"";position:absolute;inset:13px;border:1px solid #e7bd6280;pointer-events:none;animation:borderGlow 4s ease-in-out infinite}
 .landing:after{inset:22px;border:1px solid #e7bd6238;animation:borderGlow 4s ease-in-out infinite reverse}
 .landing-inner{position:relative;z-index:1;width:min(100%,760px)}
-.kicker{color:var(--gold2);letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
+.kicker{color:#805b20;letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
 .ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:ganeshWelcome 1.8s cubic-bezier(.2,.8,.2,1) both,glow 3s ease-in-out 1.8s infinite alternate;will-change:transform,opacity,filter}
-.ganesh-label{font-size:19px;color:var(--gold2)}
-.shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#ffe5a0;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
-.primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#40100d;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
+.ganesh-label{font-size:19px;color:#805b20}
+.shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#76551e;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
+.primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#4c391f;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
 .primary:active{transform:scale(.98)}
-.hint{font:12px Arial,sans-serif;color:#e9cf9c;margin-top:15px}
+.hint{font:12px Arial,sans-serif;color:#80612f;margin-top:15px}
 #invitation{display:none}
 #invitation.show{display:block;animation:reveal 1s ease both}
-.hero{text-align:center;padding:65px 18px 48px;background:radial-gradient(ellipse at top,#68202a,#26070b 72%);position:relative}
-.hero h1{font-size:clamp(44px,10vw,76px);font-weight:500;color:var(--gold2);margin:14px 0}
-.hero .names{font-size:clamp(34px,8vw,58px);color:#fff1d0}
+.hero{text-align:center;padding:65px 18px 48px;background:radial-gradient(ellipse at top,#ffffff,#f6ecd9 72%);position:relative}
+.hero h1{font-size:clamp(44px,10vw,76px);font-weight:500;color:#805b20;margin:14px 0}
+.hero .names{font-size:clamp(34px,8vw,58px);color:#65491b}
 .amp{color:var(--gold);font-style:italic}
-.subtitle{line-height:1.8;color:#f1dcb0}
-.date{display:inline-block;margin:18px auto;padding:12px 25px;border-block:1px solid var(--gold);font:600 17px Arial,sans-serif;letter-spacing:.1em;color:var(--gold2)}
+.subtitle{line-height:1.8;color:#66502e}
+.date{display:inline-block;margin:18px auto;padding:12px 25px;border-block:1px solid var(--gold);font:600 17px Arial,sans-serif;letter-spacing:.1em;color:#805b20}
 section{padding:52px 18px;text-align:center}
-.section-title{font-size:clamp(27px,5vw,40px);font-weight:500;color:var(--gold2);margin:0 0 10px}
-.section-sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#dfc28a}
+.section-title{font-size:clamp(27px,5vw,40px);font-weight:500;color:#805b20;margin:0 0 10px}
+.section-sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#98763a}
 
 /* Added royal wedding details */
 .hero:before,.hero:after{content:"❀";position:absolute;color:#e7bd6288;font-size:clamp(38px,8vw,76px);top:22px;left:5%;text-shadow:0 0 14px #e7bd6255;animation:floralSway 5s ease-in-out infinite;pointer-events:none}
@@ -45,7 +45,7 @@ section:before,section:after{content:"❦";position:absolute;top:15px;color:#e7b
 section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 .name-reveal{opacity:0;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .2s forwards;text-shadow:0 0 22px #e7bd6277}
 .name-reveal.delay{animation-delay:.65s}.heart{color:#e7bd62;display:inline-block;animation:heartBeat 1.5s ease-in-out infinite}
-.mandap{width:min(92vw,470px);height:260px;margin:22px auto 26px;position:relative;display:flex;align-items:center;justify-content:center;color:var(--gold2);filter:drop-shadow(0 8px 18px #0005);animation:mandapAppear 1.3s ease both;isolation:isolate}
+.mandap{width:min(92vw,470px);height:260px;margin:22px auto 26px;position:relative;display:flex;align-items:center;justify-content:center;color:#805b20;filter:drop-shadow(0 8px 18px #0005);animation:mandapAppear 1.3s ease both;isolation:isolate}
 .mandap .canopy{position:absolute;top:12px;left:9%;width:82%;height:82px;border:4px solid #fffaf0;border-bottom:0;border-radius:180px 180px 0 0;background:linear-gradient(180deg,#fffefa 0%,#f8f1df 72%,#ead9b6 100%);box-shadow:inset 0 8px 18px #ffffff,0 0 0 2px #d8b56d,0 0 22px #fff4d2}
 .mandap .canopy:before{content:"✿ ❀ ✿ ❀ ✿ ❀ ✿";position:absolute;top:7px;left:0;right:0;text-align:center;color:#b98a3b;font-size:clamp(15px,3.8vw,21px);letter-spacing:4px;text-shadow:0 1px #fff}
 .mandap .canopy:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-8px;height:17px;border-radius:50%;background:repeating-linear-gradient(90deg,#fffaf0 0 9px,#e9c77c 9px 12px,#fffaf0 12px 20px);border:1px solid #d7b66c;box-shadow:0 4px 9px #0002}
@@ -62,12 +62,12 @@ section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 .diya-row{display:flex;justify-content:center;gap:clamp(22px,8vw,60px);margin:16px auto 0;color:#ffd778;font-size:27px;text-shadow:0 0 8px #ff9d32,0 0 18px #ffbd45}
 .diya{display:inline-block;animation:diyaFlicker .9s ease-in-out infinite alternate}
 .diya:nth-child(2){animation-delay:.25s}.diya:nth-child(3){animation-delay:.5s}
-.family-blessing{max-width:760px;margin:30px auto 0;padding:22px 18px;border:1px solid #d8b56d88;background:linear-gradient(135deg,#4b101a,#2b080e);box-shadow:inset 0 0 22px #e7bd6215,0 8px 28px #0005}
-.family-blessing p{color:#f3dfba;line-height:1.8;margin:8px 0}.family-blessing h3{color:var(--gold2);font-weight:500;font-size:clamp(21px,4vw,29px);margin:8px 0}.blessing-ornament{color:var(--gold);letter-spacing:.3em;font-size:20px}
+.family-blessing{max-width:760px;margin:30px auto 0;padding:22px 18px;border:1px solid #d8b56d88;background:linear-gradient(135deg,#fffdf7,#f0e2c6);box-shadow:inset 0 0 22px #e7bd6215,0 8px 28px #0005}
+.family-blessing p{color:#66502e;line-height:1.8;margin:8px 0}.family-blessing h3{color:#805b20;font-weight:500;font-size:clamp(21px,4vw,29px);margin:8px 0}.blessing-ornament{color:var(--gold);letter-spacing:.3em;font-size:20px}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;align-items:stretch}
 .timeline:before{content:"";position:absolute;left:9%;right:9%;top:18px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .timeline .event{position:relative;padding:34px 10px 22px;transition:transform .35s ease,box-shadow .35s ease}
-.timeline .event:before{content:"✦";position:absolute;top:8px;left:calc(50% - 8px);color:var(--gold2);background:var(--wine2);padding:0 3px;text-shadow:0 0 10px #ffe9ad}
+.timeline .event:before{content:"✦";position:absolute;top:8px;left:calc(50% - 8px);color:#805b20;background:var(--wine2);padding:0 3px;text-shadow:0 0 10px #ffe9ad}
 .timeline .event:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0006,0 0 16px #e7bd6233}
 @keyframes nameReveal{0%{opacity:0;transform:translateY(24px);filter:blur(7px);letter-spacing:.16em}100%{opacity:1;transform:translateY(0);filter:blur(0);letter-spacing:normal}}
 @keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}}
@@ -77,7 +77,7 @@ section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 .hero .names{text-shadow:0 2px 0 #8c6428,0 4px 0 #68451b,0 7px 14px #0009,0 0 24px #ffe9ad99;letter-spacing:.04em;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .65s both, nameShimmer 4s ease-in-out 2s infinite alternate}
 .timeline .event{opacity:0;animation:eventRise .8s ease both}
 .timeline .event:nth-child(1){animation-delay:.15s}.timeline .event:nth-child(2){animation-delay:.35s}.timeline .event:nth-child(3){animation-delay:.55s}.timeline .event:nth-child(4){animation-delay:.75s}
-.btn{border-radius:4px;background:linear-gradient(110deg,#6f4817,#c89a43,#fff0b3,#b17b2b);background-size:220% 100%;color:#321b08;font-weight:bold;box-shadow:0 0 14px #e7bd6266;transition:transform .25s ease,box-shadow .25s ease;animation:venueShine 3s linear infinite}
+.btn{border-radius:4px;background:linear-gradient(110deg,#6f4817,#c89a43,#fff0b3,#b17b2b);background-size:220% 100%;color:#4c391f;font-weight:bold;box-shadow:0 0 14px #e7bd6266;transition:transform .25s ease,box-shadow .25s ease;animation:venueShine 3s linear infinite}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 24px #ffe9ad}
 @keyframes eventRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes nameShimmer{from{filter:drop-shadow(0 0 3px #e7bd62)}to{filter:drop-shadow(0 0 13px #ffe9ad)}}
@@ -85,28 +85,28 @@ section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 @keyframes diyaFlicker{0%{transform:scale(.92);filter:brightness(.9);text-shadow:0 0 5px #ff9d32}100%{transform:scale(1.12);filter:brightness(1.35);text-shadow:0 0 14px #ffb52e,0 0 25px #ff7b22}}
 @keyframes peacockGlow{from{filter:drop-shadow(0 0 2px #31a9a0)}to{filter:drop-shadow(0 0 10px #57d5be)}}
 @media(max-width:560px){.mandap{height:225px}.mandap .pillar{bottom:34px}.mandap .peacock{font-size:30px}}
-.frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#45101b;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(38px) scale(.97);transition:opacity 1s ease,transform 1s ease;position:relative}
+.frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#fffdf8;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(38px) scale(.97);transition:opacity 1s ease,transform 1s ease;position:relative}
 .frame.revealed{opacity:1;transform:translateY(0) scale(1);animation:photoReveal 1.25s cubic-bezier(.2,.8,.2,1) both}
 .frame:before{content:"";position:absolute;inset:3px;border:1px solid #ffe9ad66;pointer-events:none;animation:borderGlow 3s ease-in-out infinite}
 .frame img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
-.count-wrap,.music,.map{max-width:760px;margin:25px auto;padding:23px 15px;border:1px solid #e7bd6277;background:linear-gradient(135deg,#50131e,#2a080e)}
+.count-wrap,.music,.map{max-width:760px;margin:25px auto;padding:23px 15px;border:1px solid #e7bd6277;background:linear-gradient(135deg,#fffdf8,#f1e5d0)}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.unit{background:#21060a;border:1px solid #d6a94f77;padding:15px 3px}
-.num{display:block;font:clamp(27px,6vw,43px) Arial,sans-serif;color:var(--gold2)}
-.unit small{font:10px Arial,sans-serif;color:#e5cda1}
+.unit{background:#fffdf8;border:1px solid #d6a94f77;padding:15px 3px}
+.num{display:block;font:clamp(27px,6vw,43px) Arial,sans-serif;color:#805b20}
+.unit small{font:10px Arial,sans-serif;color:#80612f}
 .events{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .families{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.family-card{padding:24px 16px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#581725,#2a080e)}
-.family-card h3{font-size:24px;font-weight:500;color:var(--gold2);margin:0 0 14px}
-.family-card p{margin:9px 0;color:#f3dfba;font-size:17px}
+.family-card{padding:24px 16px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
+.family-card h3{font-size:24px;font-weight:500;color:#805b20;margin:0 0 14px}
+.family-card p{margin:9px 0;color:#66502e;font-size:17px}
 .family-card strong{color:var(--gold)}
-.event{padding:22px 12px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#581725,#2a080e)}
-.event h3{font-size:23px;font-weight:500;color:var(--gold2);margin:9px 0}
-.event p{font:13px Arial,sans-serif;color:#ecd8b4;margin:0}
+.event{padding:22px 12px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
+.event h3{font-size:23px;font-weight:500;color:#805b20;margin:9px 0}
+.event p{font:13px Arial,sans-serif;color:#80612f;margin:0}
 .event time{font:12px Arial,sans-serif;color:var(--gold)}
-.btn{display:inline-block;margin:8px;padding:12px 18px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none}
+.btn{display:inline-block;margin:8px;padding:12px 18px;border:1px solid var(--gold);color:#805b20;text-decoration:none}
 audio{width:min(100%,520px);margin-top:14px}
-footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:var(--gold2)}
+footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:#805b20}
 .petal{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#efb4a4;animation:fall linear infinite;opacity:.8}
 .gold-particle{position:fixed;top:-12px;z-index:4;pointer-events:none;color:#ffe29a;text-shadow:0 0 8px #ffd15a;animation:goldDrift linear infinite;opacity:0}
 .flower-burst{position:fixed;top:-35px;z-index:8;pointer-events:none;font-size:22px;animation:flowerFall 5s linear forwards;filter:drop-shadow(0 0 5px #ffd36b)}
@@ -123,9 +123,34 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 @media(max-width:700px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline:before{display:none}}
 @media(max-width:560px){.mandap{height:180px;width:min(94vw,380px)}.mandap .pillar.left{left:13%}.mandap .pillar.right{right:13%}.mandap .curtain.left{left:16%}.mandap .curtain.right{right:16%}.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Royal Ivory & Gold finish */
+.hero,.family-card,.event,.music,.map,.count-wrap,.unit,.family-blessing{background:linear-gradient(145deg,#fffefa,#f2e7d2)!important;color:#4c391f;box-shadow:0 8px 26px #9b773322,inset 0 0 0 1px #fff}
+.hero{border-bottom:1px solid #c69b4c}
+.section-title,.hero h1,.hero .names,.ganesh-label,.shlok{color:#805b20;text-shadow:0 1px 0 #fff,0 2px 8px #c99d4b44}
+.subtitle,.section-sub,.family-card p,.event p,.map p,.family-blessing p{color:#66502e!important}
+.family-card h3,.event h3,.map h3,.family-blessing h3{color:#805b20!important}
+.unit{border-color:#c69b4c!important}
+.num{color:#805b20!important}
+.primary{color:#4c391f;background:linear-gradient(180deg,#fff8df,#d9b66d)}
+.mandap{filter:drop-shadow(0 8px 18px #9b773344)}
+.frame{background:linear-gradient(135deg,#fff,#ead8b2);border:2px solid #bd9145;box-shadow:0 12px 35px #98733833,0 0 0 5px #fff9ed}
+.frame:after{content:"❦  ✧  ❦";display:block;color:#b88935;letter-spacing:.35em;padding:8px;font-size:18px}
+.floral-corner{position:absolute;z-index:1;color:#b88935;font-size:30px;line-height:1;opacity:.72;pointer-events:none;text-shadow:0 2px 5px #d8b66b55}
+.floral-corner.tl{top:8px;left:10px}.floral-corner.tr{top:8px;right:10px;transform:scaleX(-1)}
+.floral-corner.bl{bottom:8px;left:10px;transform:scaleY(-1)}.floral-corner.br{bottom:8px;right:10px;transform:scale(-1)}
+.peacock-feathers{color:#247f78;text-shadow:0 1px 4px #d3b46b;font-size:22px;letter-spacing:.2em;margin:8px auto}
+.floating-diya{position:fixed;z-index:6;bottom:18px;font-size:25px;pointer-events:none;filter:drop-shadow(0 0 8px #f6ad32);animation:diyaFloat 3.2s ease-in-out infinite alternate}
+.floating-diya.left{left:18px}.floating-diya.right{right:18px;animation-delay:1.3s}
+@keyframes diyaFloat{from{transform:translateY(0) scale(.96);filter:drop-shadow(0 0 4px #e99a25)}to{transform:translateY(-10px) scale(1.06);filter:drop-shadow(0 0 13px #ffbd45)}}
+.invitation-opening{animation:envelopeOpen .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+@keyframes envelopeOpen{0%{opacity:0;clip-path:inset(0 0 88% 0);transform:translateY(12px) scale(.985)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-3px) scale(1.005)}100%{opacity:1;clip-path:inset(0);transform:none}}
+#whatsappShare{display:inline-block;margin:12px auto;padding:13px 20px;border:1px solid #b88935;border-radius:28px;background:linear-gradient(120deg,#fff8e6,#e6d09f,#fff8e6);background-size:200% 100%;color:#4c391f;text-decoration:none;font-weight:bold;box-shadow:0 5px 18px #98733822;animation:venueShine 4s linear infinite}
+@media(max-width:560px){.floating-diya{font-size:20px;bottom:12px}.floral-corner{font-size:23px}}
+
 </style>
 </head>
-<body>
+<body><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
 <div class="landing" id="welcome">
  <div class="landing-inner">
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
@@ -140,9 +165,9 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 </div>
 
 <main id="invitation">
- <header class="hero">
+ <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
   <div class="kicker">॥ शुभ विवाह ॥</div><div class="goldline"></div>
-  <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div></div>
+  <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
@@ -151,7 +176,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   <div class="date">14 MARCH 2027 · 14 मार्च 2027</div>
  </header>
 
- <section id="families">
+ <section id="families"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div>
   <div class="families">
    <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
@@ -166,12 +191,12 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   </div>
  </section>
 
- <section id="photo">
+ <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div>
   <div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
  </section>
 
- <section id="music">
+ <section id="music"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">शादी का संगीत</h2><div class="section-sub">A SONG FOR THE CELEBRATION</div>
   <div class="music"><p>हमारी खुशियों के इस अवसर पर संगीत का आनंद लें।</p>
    <audio id="weddingAudio" controls loop preload="auto" playsinline>
@@ -181,7 +206,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   </div>
  </section>
 
- <section id="countdown">
+ <section id="countdown"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">शुभ विवाह की उलटी गिनती</h2><div class="section-sub">COUNTDOWN TO THE WEDDING DAY</div>
   <div class="count-wrap"><div class="subtitle">14 मार्च 2027 तक</div>
    <div class="countdown">
@@ -193,7 +218,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   </div>
  </section>
 
- <section id="events">
+ <section id="events"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div>
   <div class="events timeline">
    <article class="event"><time>09 MARCH 2027</time><h3>तिलक समारोह</h3><p>Tilak Ceremony</p></article>
@@ -203,12 +228,12 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   </div>
  </section>
 
- <section id="location">
+ <section id="location"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">बारात का गंतव्य</h2><div class="section-sub">BARAAT DESTINATION</div>
-  <div class="map"><h3 style="color:var(--gold2);font-weight:500">Hotel Bablu</h3>
+  <div class="map"><h3 style="color:#805b20;font-weight:500">Hotel Bablu</h3>
    <p>Chanda, Nabinagar, Bihar</p>
    <a class="btn" href="https://maps.app.goo.gl/EwxaVXkAm74XPgV76" target="_blank" rel="noopener">📍 Google Maps पर लोकेशन देखें</a>
-   <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p>
+   <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p><a id="whatsappShare" href="https://api.whatsapp.com/send?text=Harsh%20%26%20Annu%20Wedding%20Invitation%20%E2%9D%A4%EF%B8%8F%20https%3A%2F%2Fharshannu2027.github.io%2Fharsh-annu-wedding%2F" target="_blank" rel="noopener">💬 WhatsApp पर निमंत्रण शेयर करें</a>
   </div>
  </section>
  <footer>सादर आमंत्रित • With love and blessings<br><div style="font-size:28px;margin-top:12px">Harsh ♡ Annu</div></footer>
@@ -227,7 +252,7 @@ updateCountdown();setInterval(updateCountdown,1000);
 document.getElementById("openInvite").addEventListener("click",()=>{
  document.getElementById("welcome").style.display="none";
  flowerShower();
- const invitation=document.getElementById("invitation");invitation.classList.add("show");
+ const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
  const audio=document.getElementById("weddingAudio");
  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
  window.scrollTo(0,0);
