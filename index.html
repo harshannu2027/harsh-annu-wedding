@@ -19,7 +19,7 @@ button,a{font:inherit}
 .landing:after{inset:22px;border:1px solid #e7bd6238;animation:borderGlow 4s ease-in-out infinite reverse}
 .landing-inner{position:relative;z-index:1;width:min(100%,760px)}
 .kicker{color:var(--gold2);letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
-.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);clip-path:inset(0 0 100% 0);opacity:0;animation:ganeshReveal 2.1s cubic-bezier(.2,.8,.2,1) .25s both,ganeshGlow 3s ease-in-out 2.4s infinite alternate;will-change:clip-path,opacity,filter}
+.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:ganeshWelcome 1.8s cubic-bezier(.2,.8,.2,1) both,glow 3s ease-in-out 1.8s infinite alternate;will-change:transform,opacity,filter}
 .ganesh-label{font-size:19px;color:var(--gold2)}
 .shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#ffe5a0;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
 .primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#40100d;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
@@ -36,6 +36,31 @@ button,a{font:inherit}
 section{padding:52px 18px;text-align:center}
 .section-title{font-size:clamp(27px,5vw,40px);font-weight:500;color:var(--gold2);margin:0 0 10px}
 .section-sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#dfc28a}
+
+/* Added royal wedding details */
+.hero:before,.hero:after{content:"❀";position:absolute;color:#e7bd6288;font-size:clamp(38px,8vw,76px);top:22px;left:5%;text-shadow:0 0 14px #e7bd6255;animation:floralSway 5s ease-in-out infinite;pointer-events:none}
+.hero:after{content:"❀";left:auto;right:5%;animation-delay:-2.5s}
+section{position:relative;overflow:hidden}
+section:before,section:after{content:"❦";position:absolute;top:15px;color:#e7bd6266;font-size:30px;pointer-events:none}
+section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
+.name-reveal{opacity:0;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .2s forwards;text-shadow:0 0 22px #e7bd6277}
+.name-reveal.delay{animation-delay:.65s}.heart{color:#e7bd62;display:inline-block;animation:heartBeat 1.5s ease-in-out infinite}
+.mandap{width:min(78vw,340px);height:112px;margin:16px auto 18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--gold2);filter:drop-shadow(0 0 12px #e7bd6266);animation:mandapAppear 1.3s ease both}
+.mandap:before{content:"";position:absolute;bottom:8px;width:76%;height:74px;border:2px solid #e7bd62;border-bottom:0;border-radius:95px 95px 0 0;background:linear-gradient(180deg,#e7bd6218,transparent);box-shadow:inset 0 0 18px #e7bd6222}
+.mandap:after{content:"";position:absolute;bottom:0;width:92%;height:8px;border:1px solid #e7bd62;background:linear-gradient(90deg,#6b351b,#ffe9ad,#6b351b);box-shadow:0 0 12px #e7bd6277}
+.mandap-top{z-index:1;font-size:17px;letter-spacing:.12em;margin-bottom:9px}.mandap-pillars{z-index:1;font-size:21px;letter-spacing:.15em;margin-bottom:7px}.mandap-base{z-index:1;font-size:16px;margin-bottom:3px}
+.family-blessing{max-width:760px;margin:30px auto 0;padding:22px 18px;border:1px solid #d8b56d88;background:linear-gradient(135deg,#4b101a,#2b080e);box-shadow:inset 0 0 22px #e7bd6215,0 8px 28px #0005}
+.family-blessing p{color:#f3dfba;line-height:1.8;margin:8px 0}.family-blessing h3{color:var(--gold2);font-weight:500;font-size:clamp(21px,4vw,29px);margin:8px 0}.blessing-ornament{color:var(--gold);letter-spacing:.3em;font-size:20px}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;align-items:stretch}
+.timeline:before{content:"";position:absolute;left:9%;right:9%;top:18px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.timeline .event{position:relative;padding:34px 10px 22px;transition:transform .35s ease,box-shadow .35s ease}
+.timeline .event:before{content:"✦";position:absolute;top:8px;left:calc(50% - 8px);color:var(--gold2);background:var(--wine2);padding:0 3px;text-shadow:0 0 10px #ffe9ad}
+.timeline .event:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0006,0 0 16px #e7bd6233}
+@keyframes nameReveal{0%{opacity:0;transform:translateY(24px);filter:blur(7px);letter-spacing:.16em}100%{opacity:1;transform:translateY(0);filter:blur(0);letter-spacing:normal}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}}
+@keyframes mandapAppear{from{opacity:0;transform:translateY(15px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes floralSway{0%,100%{transform:rotate(-7deg);opacity:.55}50%{transform:rotate(7deg);opacity:1}}
+
 .frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#45101b;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(38px) scale(.97);transition:opacity 1s ease,transform 1s ease;position:relative}
 .frame.revealed{opacity:1;transform:translateY(0) scale(1);animation:photoReveal 1.25s cubic-bezier(.2,.8,.2,1) both}
 .frame:before{content:"";position:absolute;inset:3px;border:1px solid #ffe9ad66;pointer-events:none;animation:borderGlow 3s ease-in-out infinite}
@@ -64,14 +89,14 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 .count-wrap{box-shadow:0 0 0 1px #e7bd6222;animation:countGlow 4s ease-in-out infinite}
 @keyframes photoReveal{0%{filter:brightness(.65);box-shadow:0 0 0 #e7bd6200}65%{filter:brightness(1.12);box-shadow:0 0 30px #e7bd6288}100%{filter:brightness(1);box-shadow:0 12px 40px #0008}}
 @keyframes borderGlow{0%,100%{opacity:.45;box-shadow:0 0 4px #e7bd6244}50%{opacity:1;box-shadow:0 0 18px #e7bd62aa}}
-@keyframes ganeshReveal{0%{clip-path:inset(0 0 100% 0);opacity:.15;filter:blur(7px) drop-shadow(0 0 0 #ffc65d)}65%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0) drop-shadow(0 0 28px #ffd36b)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0) drop-shadow(0 0 16px #ffc65d)}}
-@keyframes ganeshGlow{from{filter:drop-shadow(0 0 12px #ffc65d)}to{filter:drop-shadow(0 0 29px #ffe09a)}}
+@keyframes ganeshWelcome{0%{opacity:0;transform:translateY(28px) scale(.82);filter:blur(5px) drop-shadow(0 0 0 #ffc65d)}70%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes goldDrift{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(35px,110vh,0) rotate(280deg)}}
 @keyframes flowerFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(540deg) scale(1.15)}}
 @keyframes countGlow{0%,100%{box-shadow:0 0 8px #e7bd6222}50%{box-shadow:0 0 24px #e7bd6255}}
 @keyframes glow{from{transform:scale(1);filter:drop-shadow(0 0 9px #ffc65d)}to{transform:scale(1.045);filter:drop-shadow(0 0 25px #ffd36b)}}
 @keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+@media(max-width:700px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline:before{display:none}}
 @media(max-width:560px){.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
@@ -92,10 +117,11 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 
 <main id="invitation">
  <header class="hero">
-  <div class="kicker">A Royal Wedding Celebration</div><div class="goldline"></div>
+  <div class="kicker">॥ शुभ विवाह ॥</div><div class="goldline"></div>
+  <div class="mandap" aria-label="सजावटी विवाह मंडप"><span class="mandap-top">✧ शुभ ✧</span><span class="mandap-pillars">❀　　 ❀</span><span class="mandap-base">✦</span></div>
   <div class="subtitle">शुभ विवाह • Wedding Invitation</div>
-  <h1>हर्ष <span class="amp">&</span> अन्नू</h1>
-  <div class="names">Harsh <span class="amp">&</span> Annu</div>
+  <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
+  <div class="names name-reveal delay">Harsh <span class="heart">♥</span> Annu</div>
   <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
   <div class="date">14 MARCH 2027 · 14 मार्च 2027</div>
  </header>
@@ -105,6 +131,13 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   <div class="families">
    <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
    <article class="family-card"><h3>वधू पक्ष · Annu</h3><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p></article>
+  </div>
+  <div class="family-blessing">
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+   <p>बड़ों के आशीर्वाद और अपनों के स्नेह से</p>
+   <h3>आप सपरिवार सादर आमंत्रित हैं</h3>
+   <p>आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बनाएगी।</p>
+   <div class="blessing-ornament">❦ ✧ ❦</div>
   </div>
  </section>
 
@@ -137,7 +170,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 
  <section id="events">
   <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div>
-  <div class="events">
+  <div class="events timeline">
    <article class="event"><time>09 MARCH 2027</time><h3>तिलक समारोह</h3><p>Tilak Ceremony</p></article>
    <article class="event"><time>12 MARCH 2027</time><h3>हल्दी समारोह</h3><p>Haldi Ceremony</p></article>
    <article class="event"><time>13 MARCH 2027</time><h3>मेहंदी समारोह</h3><p>Mehendi Ceremony</p></article>
