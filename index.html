@@ -17,7 +17,7 @@ button,a{font:inherit}
 .landing:after{inset:22px;border:1px solid #e7bd6238}
 .landing-inner{position:relative;z-index:1;width:min(100%,760px)}
 .kicker{color:var(--gold2);letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
-.ganesh{font-size:clamp(88px,20vw,150px);line-height:1.15;margin:14px auto 4px;filter:drop-shadow(0 0 16px #ffc65d);animation:glow 3s ease-in-out infinite alternate}
+.ganesh{width:clamp(130px,34vw,210px);height:auto;margin:14px auto 4px;filter:drop-shadow(0 0 16px #ffc65d);animation:glow 3s ease-in-out infinite alternate}.ganesh svg{display:block;width:100%;height:auto}
 .ganesh-label{font-size:19px;color:var(--gold2)}
 .shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#ffe5a0;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
 .primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#40100d;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
@@ -60,7 +60,26 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 <div class="landing" id="welcome">
  <div class="landing-inner">
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
-  <div class="ganesh" aria-label="श्री गणेश">🐘</div>
+  <div class="ganesh" role="img" aria-label="श्री गणेश जी का पारंपरिक सुनहरा वेक्टर चिन्ह">
+   <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#ffe3a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M120 18 108 42 120 54 132 42Z" fill="#e7bd62"/>
+     <path d="M91 54 Q120 30 149 54 L158 82 Q120 102 82 82Z" fill="#b8792d"/>
+     <path d="M91 76 Q54 48 35 76 Q20 108 57 133 Q76 143 91 119"/>
+     <path d="M149 76 Q186 48 205 76 Q220 108 183 133 Q164 143 149 119"/>
+     <path d="M86 75 Q120 55 154 75 Q169 102 157 139 Q148 165 120 174 Q92 165 83 139 Q71 102 86 75Z" fill="#d99a48"/>
+     <path d="M108 112 Q120 101 132 112" />
+     <path d="M120 124 Q111 143 124 153 Q139 165 133 184 Q127 202 111 198" />
+     <path d="M111 198 Q100 193 104 181" />
+     <path d="M95 91 Q102 84 109 91 M131 91 Q138 84 145 91" />
+     <path d="M120 65 L120 85 M111 76 L129 76" stroke="#7a241b"/>
+     <path d="M72 151 Q55 169 61 192 M168 151 Q185 169 179 192" />
+     <path d="M77 190 Q120 211 163 190" />
+    </g>
+    <circle cx="104" cy="104" r="4" fill="#4b0d17"/><circle cx="136" cy="104" r="4" fill="#4b0d17"/>
+    <path d="M120 8 L120 0 M48 40 L38 30 M192 40 L202 30" stroke="#e7bd62" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+  </div>
   <div class="ganesh-label">मंगलमूर्ति श्री गणेश जी की कृपा से</div>
   <div class="goldline"></div>
   <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
