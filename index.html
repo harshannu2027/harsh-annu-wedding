@@ -435,7 +435,6 @@ section>* , .hero>*{position:relative;z-index:1}
 .varmala-garland{position:absolute;top:12px;font-size:18px;letter-spacing:-2px;white-space:nowrap;filter:drop-shadow(0 2px 3px #a78b5844)}
 .garland-left{left:4%;transform-origin:left top;animation:garlandLeft 3.8s ease-in-out infinite}
 .garland-right{right:4%;transform-origin:right top;animation:garlandRight 3.8s ease-in-out infinite}
-.varmala-caption{position:absolute;bottom:4px;left:0;right:0;color:#9b7a40;font:10px Arial,sans-serif;letter-spacing:.2em}
 @keyframes garlandLeft{0%,100%{transform:rotate(8deg) translateX(-8px)}50%{transform:rotate(-5deg) translateX(28px)}}
 @keyframes garlandRight{0%,100%{transform:rotate(-8deg) translateX(8px)}50%{transform:rotate(5deg) translateX(-28px)}}
 @keyframes varmalaHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
@@ -484,7 +483,6 @@ section>* , .hero>*{position:relative;z-index:1}
     <div class="varmala-garland garland-left" aria-hidden="true">🌸❀🌼❀🌸❀🌼</div>
     <div class="varmala-center"><span>HARSH</span><b>♥</b><span>ANNU</span></div>
     <div class="varmala-garland garland-right" aria-hidden="true">🌼❀🌸❀🌼❀🌸</div>
-    <div class="varmala-caption">✧ शुभ वरमाला ✧</div>
    </div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
@@ -597,13 +595,11 @@ document.getElementById("openInvite").addEventListener("click",()=>{
  const inner=Array.from({length:6},(_,i)=>`<span class="lotus-petal inner" style="--lotus-angle:${i*60+30}deg;--lotus-delay:${.55+i*.08}s"></span>`).join("");
  lotus.innerHTML=`<div class="lotus-scene"><div class="lotus-glow"></div>${petals}${inner}<div class="lotus-core">ॐ</div><div class="lotus-title">शुभ विवाह · HARSH ♥ ANNU</div></div>`;
  document.body.appendChild(lotus);
+ // Keep the fully bloomed lotus on screen for a few moments, then reveal the invitation directly.
  setTimeout(()=>{
   lotus.classList.add("lotus-leave");
-  setTimeout(()=>lotus.remove(),750);
-  const overlay=document.createElement("div");overlay.className="envelope-transition";
-  overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';
-  document.body.appendChild(overlay);
   setTimeout(()=>{
+   lotus.remove();
    document.getElementById("welcome").style.display="none";
    flowerShower();whitePetalShower();launchFlowerCannons(46);
    const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
@@ -611,9 +607,10 @@ document.getElementById("openInvite").addEventListener("click",()=>{
    requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
    const audio=document.getElementById("weddingAudio");
    audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-   window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
-  },1250);
- },2450);
+   window.scrollTo(0,0);
+   setTimeout(()=>curtainStage.remove(),5700);
+  },750);
+ },5200);
 });
 // Soft white floral petal shower when the invitation opens
 function whitePetalShower(){
