@@ -19,7 +19,7 @@ button,a{font:inherit}
 .landing:after{inset:22px;border:1px solid #e7bd6238;animation:borderGlow 4s ease-in-out infinite reverse}
 .landing-inner{position:relative;z-index:1;width:min(100%,760px)}
 .kicker{color:var(--gold2);letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
-.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:ganeshWelcome 1.8s cubic-bezier(.2,.8,.2,1) both,glow 3s ease-in-out 1.8s infinite alternate;will-change:transform,opacity,filter}
+.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);clip-path:inset(0 0 100% 0);opacity:0;animation:ganeshReveal 2.1s cubic-bezier(.2,.8,.2,1) .25s both,ganeshGlow 3s ease-in-out 2.4s infinite alternate;will-change:clip-path,opacity,filter}
 .ganesh-label{font-size:19px;color:var(--gold2)}
 .shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#ffe5a0;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
 .primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#40100d;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
@@ -64,7 +64,8 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 .count-wrap{box-shadow:0 0 0 1px #e7bd6222;animation:countGlow 4s ease-in-out infinite}
 @keyframes photoReveal{0%{filter:brightness(.65);box-shadow:0 0 0 #e7bd6200}65%{filter:brightness(1.12);box-shadow:0 0 30px #e7bd6288}100%{filter:brightness(1);box-shadow:0 12px 40px #0008}}
 @keyframes borderGlow{0%,100%{opacity:.45;box-shadow:0 0 4px #e7bd6244}50%{opacity:1;box-shadow:0 0 18px #e7bd62aa}}
-@keyframes ganeshWelcome{0%{opacity:0;transform:translateY(28px) scale(.82);filter:blur(5px) drop-shadow(0 0 0 #ffc65d)}70%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ganeshReveal{0%{clip-path:inset(0 0 100% 0);opacity:.15;filter:blur(7px) drop-shadow(0 0 0 #ffc65d)}65%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0) drop-shadow(0 0 28px #ffd36b)}100%{clip-path:inset(0 0 0 0);opacity:1;filter:blur(0) drop-shadow(0 0 16px #ffc65d)}}
+@keyframes ganeshGlow{from{filter:drop-shadow(0 0 12px #ffc65d)}to{filter:drop-shadow(0 0 29px #ffe09a)}}
 @keyframes goldDrift{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(35px,110vh,0) rotate(280deg)}}
 @keyframes flowerFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(540deg) scale(1.15)}}
 @keyframes countGlow{0%,100%{box-shadow:0 0 8px #e7bd6222}50%{box-shadow:0 0 24px #e7bd6255}}
