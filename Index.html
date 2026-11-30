@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf0">
+<title>Harsh & Annu | Royal Ivory & Gold Wedding Invitation</title>
+<style>
+:root{--wine:#fffaf0;--wine2:#f1e4c9;--gold:#b88935;--gold2:#805b20;--cream:#4c391f;--ink:#4c391f;--ivory:#fffaf0;--ivory2:#f4ead7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fffdf7 0%,#f7eedf 52%,#fffaf0 100%);color:var(--ink);font-family:Georgia,"Noto Serif Devanagari",serif}
+body:before,body:after{content:"";position:fixed;inset:7px;z-index:20;pointer-events:none;border:1px solid #e7bd62;box-shadow:inset 0 0 10px #e7bd6233;animation:borderGlow 3.5s ease-in-out infinite}
+body:after{inset:13px;border-color:#ffe9ad77;animation-direction:alternate-reverse}
+button,a{font:inherit}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto;max-width:520px}
+.landing{min-height:100svh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#ffffff 0,#fffaf0 55%,#efe2c7 100%)}
+.landing:before,.landing:after{content:"";position:absolute;inset:13px;border:1px solid #e7bd6280;pointer-events:none;animation:borderGlow 4s ease-in-out infinite}
+.landing:after{inset:22px;border:1px solid #e7bd6238;animation:borderGlow 4s ease-in-out infinite reverse}
+.landing-inner{position:relative;z-index:1;width:min(100%,760px)}
+.kicker{color:#805b20;letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
+.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:ganeshWelcome 1.8s cubic-bezier(.2,.8,.2,1) both,glow 3s ease-in-out 1.8s infinite alternate;will-change:transform,opacity,filter}
+.ganesh-label{font-size:19px;color:#805b20}
+.shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#76551e;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
+.primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#4c391f;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
+.primary:active{transform:scale(.98)}
+.hint{font:12px Arial,sans-serif;color:#80612f;margin-top:15px}
+#invitation{display:none}
+#invitation.show{display:block;animation:reveal 1s ease both,curtainOpen 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:center top;will-change:clip-path,opacity}
+.hero{text-align:center;padding:65px 18px 48px;background:radial-gradient(ellipse at top,#ffffff,#f6ecd9 72%);position:relative}
+.hero h1{font-size:clamp(44px,10vw,76px);font-weight:500;color:#805b20;margin:14px 0}
+.hero .names{font-size:clamp(34px,8vw,58px);color:#65491b}
+.amp{color:var(--gold);font-style:italic}
+.subtitle{line-height:1.8;color:#66502e}
+.date{display:inline-block;margin:18px auto;padding:12px 25px;border-block:1px solid var(--gold);font:600 17px Arial,sans-serif;letter-spacing:.1em;color:#805b20}
+section{padding:52px 18px;text-align:center}
+.section-title{font-size:clamp(27px,5vw,40px);font-weight:500;color:#805b20;margin:0 0 10px}
+.section-sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#98763a}
+
+/* Added royal wedding details */
+.hero:before,.hero:after{content:"❀";position:absolute;color:#e7bd6288;font-size:clamp(38px,8vw,76px);top:22px;left:5%;text-shadow:0 0 14px #e7bd6255;animation:floralSway 5s ease-in-out infinite;pointer-events:none}
+.hero:after{content:"❀";left:auto;right:5%;animation-delay:-2.5s}
+section{position:relative;overflow:hidden}
+section:before,section:after{content:"❦";position:absolute;top:15px;color:#e7bd6266;font-size:30px;pointer-events:none}
+section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
+.name-reveal{opacity:0;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .2s forwards;text-shadow:0 0 22px #e7bd6277}
+.name-reveal.delay{animation-delay:.65s}.heart{color:#e7bd62;display:inline-block;animation:heartBeat 1.5s ease-in-out infinite}
+.mandap{width:min(92vw,470px);height:260px;margin:22px auto 26px;position:relative;display:flex;align-items:center;justify-content:center;color:#805b20;filter:drop-shadow(0 8px 18px #0005);animation:mandapAppear 1.3s ease both;isolation:isolate}
+.mandap .canopy{position:absolute;top:12px;left:9%;width:82%;height:82px;border:4px solid #fffaf0;border-bottom:0;border-radius:180px 180px 0 0;background:linear-gradient(180deg,#fffefa 0%,#f8f1df 72%,#ead9b6 100%);box-shadow:inset 0 8px 18px #ffffff,0 0 0 2px #d8b56d,0 0 22px #fff4d2}
+.mandap .canopy:before{content:"✿ ❀ ✿ ❀ ✿ ❀ ✿";position:absolute;top:7px;left:0;right:0;text-align:center;color:#b98a3b;font-size:clamp(15px,3.8vw,21px);letter-spacing:4px;text-shadow:0 1px #fff}
+.mandap .canopy:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-8px;height:17px;border-radius:50%;background:repeating-linear-gradient(90deg,#fffaf0 0 9px,#e9c77c 9px 12px,#fffaf0 12px 20px);border:1px solid #d7b66c;box-shadow:0 4px 9px #0002}
+.mandap .pillar{position:absolute;top:91px;bottom:38px;width:22px;border:2px solid #d7b66c;border-radius:10px 10px 3px 3px;background:linear-gradient(90deg,#e8d9bd,#fffefa 45%,#e7d4ad);box-shadow:0 0 12px #fff7d9}
+.mandap .pillar.left{left:15%}.mandap .pillar.right{right:15%}
+.mandap .pillar:before{content:"❀";position:absolute;top:8px;left:-7px;color:#b98a3b;font-size:22px;text-shadow:0 1px #fff}
+.mandap .base{position:absolute;bottom:27px;left:5%;right:5%;height:17px;border:2px solid #d7b66c;background:linear-gradient(90deg,#fffaf0,#e9d9b8,#fffefa,#e9d9b8,#fffaf0);box-shadow:0 0 14px #fff4d2}
+.mandap .curtain{position:absolute;top:95px;width:23%;height:103px;border:1px solid #d7b66c;background:linear-gradient(180deg,#fffefaee,#f1e3c8ee);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);opacity:.98;box-shadow:inset 0 0 14px #fff}
+.mandap .curtain.left{left:17%}.mandap .curtain.right{right:17%}
+.mandap .mandap-sign{z-index:2;position:absolute;top:108px;padding:7px 16px;border:1px solid #d4ae60;border-radius:30px;background:linear-gradient(180deg,#fffefa,#f2e4c8);color:#6c4818;font-size:17px;letter-spacing:.1em;box-shadow:0 0 16px #fff5d8}
+.mandap .hanging{position:absolute;top:74px;color:#b98a3b;font-size:23px;text-shadow:0 1px #fff}.mandap .hanging.left{left:23%}.mandap .hanging.right{right:23%}
+.mandap .garland{position:absolute;top:83px;color:#c68d50;font-size:23px;letter-spacing:2px;text-shadow:0 1px #fff}
+.mandap .peacock{position:absolute;bottom:-4px;left:0;right:0;text-align:center;font-size:34px;line-height:1;filter:drop-shadow(0 2px 4px #0003);animation:peacockGlow 3s ease-in-out infinite alternate}
+.diya-row{display:flex;justify-content:center;gap:clamp(22px,8vw,60px);margin:16px auto 0;color:#ffd778;font-size:27px;text-shadow:0 0 8px #ff9d32,0 0 18px #ffbd45}
+.diya{display:inline-block;animation:diyaFlicker .9s ease-in-out infinite alternate}
+.diya:nth-child(2){animation-delay:.25s}.diya:nth-child(3){animation-delay:.5s}
+.family-blessing{max-width:760px;margin:30px auto 0;padding:22px 18px;border:1px solid #d8b56d88;background:linear-gradient(135deg,#fffdf7,#f0e2c6);box-shadow:inset 0 0 22px #e7bd6215,0 8px 28px #0005}
+.family-blessing p{color:#66502e;line-height:1.8;margin:8px 0}.family-blessing h3{color:#805b20;font-weight:500;font-size:clamp(21px,4vw,29px);margin:8px 0}.blessing-ornament{color:var(--gold);letter-spacing:.3em;font-size:20px}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;align-items:stretch}
+.timeline:before{content:"";position:absolute;left:9%;right:9%;top:18px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.timeline .event{position:relative;padding:34px 10px 22px;transition:transform .35s ease,box-shadow .35s ease}
+.timeline .event:before{content:"✦";position:absolute;top:8px;left:calc(50% - 8px);color:#805b20;background:var(--wine2);padding:0 3px;text-shadow:0 0 10px #ffe9ad}
+.timeline .event:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0006,0 0 16px #e7bd6233}
+@keyframes nameReveal{0%{opacity:0;transform:translateY(24px);filter:blur(7px);letter-spacing:.16em}100%{opacity:1;transform:translateY(0);filter:blur(0);letter-spacing:normal}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}}
+@keyframes mandapAppear{from{opacity:0;transform:translateY(15px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes floralSway{0%,100%{transform:rotate(-7deg);opacity:.55}50%{transform:rotate(7deg);opacity:1}}
+
+.hero .names{text-shadow:none;letter-spacing:normal;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .65s both}
+.timeline .event{opacity:0;animation:eventRise .8s ease both}
+.timeline .event:nth-child(1){animation-delay:.15s}.timeline .event:nth-child(2){animation-delay:.35s}.timeline .event:nth-child(3){animation-delay:.55s}.timeline .event:nth-child(4){animation-delay:.75s}
+.btn{border-radius:4px;background:linear-gradient(110deg,#6f4817,#c89a43,#fff0b3,#b17b2b);background-size:220% 100%;color:#4c391f;font-weight:bold;box-shadow:0 0 14px #e7bd6266;transition:transform .25s ease,box-shadow .25s ease;animation:venueShine 3s linear infinite}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 24px #ffe9ad}
+@keyframes eventRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes venueShine{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@keyframes diyaFlicker{0%{transform:scale(.92);filter:brightness(.9);text-shadow:0 0 5px #ff9d32}100%{transform:scale(1.12);filter:brightness(1.35);text-shadow:0 0 14px #ffb52e,0 0 25px #ff7b22}}
+@keyframes peacockGlow{from{filter:drop-shadow(0 0 2px #31a9a0)}to{filter:drop-shadow(0 0 10px #57d5be)}}
+@media(max-width:560px){.mandap{height:225px}.mandap .pillar{bottom:34px}.mandap .peacock{font-size:30px}}
+.frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#fffdf8;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(38px) scale(.97);transition:opacity 1s ease,transform 1s ease;position:relative}
+.frame.revealed{opacity:1;transform:translateY(0) scale(1);animation:photoReveal 1.25s cubic-bezier(.2,.8,.2,1) both}
+.frame:before{content:"";position:absolute;inset:3px;border:1px solid #ffe9ad66;pointer-events:none;animation:borderGlow 3s ease-in-out infinite}
+.frame img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
+.count-wrap,.music,.map{max-width:760px;margin:25px auto;padding:23px 15px;border:1px solid #e7bd6277;background:linear-gradient(135deg,#fffdf8,#f1e5d0)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.unit{background:#fffdf8;border:1px solid #d6a94f77;padding:15px 3px}
+.num{display:block;font:clamp(27px,6vw,43px) Arial,sans-serif;color:#805b20}
+.unit small{font:10px Arial,sans-serif;color:#80612f}
+.events{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.families{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.family-card{padding:24px 16px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
+.family-card h3{font-size:24px;font-weight:500;color:#805b20;margin:0 0 14px}
+.family-card p{margin:9px 0;color:#66502e;font-size:17px}
+.family-card strong{color:var(--gold)}
+.event{padding:22px 12px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
+.event h3{font-size:23px;font-weight:500;color:#805b20;margin:9px 0}
+.event p{font:13px Arial,sans-serif;color:#80612f;margin:0}
+.event time{font:12px Arial,sans-serif;color:var(--gold)}
+.btn{display:inline-block;margin:8px;padding:12px 18px;border:1px solid var(--gold);color:#805b20;text-decoration:none}
+audio{width:min(100%,520px);margin-top:14px}
+footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:#805b20}
+.petal{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#efb4a4;animation:fall linear infinite;opacity:.8}
+.gold-particle{position:fixed;top:-12px;z-index:4;pointer-events:none;color:#ffe29a;text-shadow:0 0 8px #ffd15a;animation:goldDrift linear infinite;opacity:0}
+.flower-burst{position:fixed;top:-35px;z-index:8;pointer-events:none;font-size:22px;animation:flowerFall 5s linear forwards;filter:drop-shadow(0 0 5px #ffd36b)}
+.count-wrap{box-shadow:0 0 0 1px #e7bd6222;animation:countGlow 4s ease-in-out infinite}
+@keyframes photoReveal{0%{filter:brightness(.65);box-shadow:0 0 0 #e7bd6200}65%{filter:brightness(1.12);box-shadow:0 0 30px #e7bd6288}100%{filter:brightness(1);box-shadow:0 12px 40px #0008}}
+@keyframes borderGlow{0%,100%{opacity:.45;box-shadow:0 0 4px #e7bd6244}50%{opacity:1;box-shadow:0 0 18px #e7bd62aa}}
+@keyframes ganeshWelcome{0%{opacity:0;transform:translateY(28px) scale(.82);filter:blur(5px) drop-shadow(0 0 0 #ffc65d)}70%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes goldDrift{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(35px,110vh,0) rotate(280deg)}}
+@keyframes flowerFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(540deg) scale(1.15)}}
+@keyframes countGlow{0%,100%{box-shadow:0 0 8px #e7bd6222}50%{box-shadow:0 0 24px #e7bd6255}}
+@keyframes glow{from{transform:scale(1);filter:drop-shadow(0 0 9px #ffc65d)}to{transform:scale(1.045);filter:drop-shadow(0 0 25px #ffd36b)}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+@media(max-width:700px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline:before{display:none}}
+@media(max-width:560px){.mandap{height:180px;width:min(94vw,380px)}.mandap .pillar.left{left:13%}.mandap .pillar.right{right:13%}.mandap .curtain.left{left:16%}.mandap .curtain.right{right:16%}.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Royal Ivory & Gold finish */
+.hero,.family-card,.event,.music,.map,.count-wrap,.unit,.family-blessing{background:linear-gradient(145deg,#fffefa,#f2e7d2)!important;color:#4c391f;box-shadow:0 8px 26px #9b773322,inset 0 0 0 1px #fff}
+.hero{border-bottom:1px solid #c69b4c}
+.section-title,.hero h1,.hero .names,.ganesh-label,.shlok{color:#805b20;text-shadow:0 1px 0 #fff,0 2px 8px #c99d4b44}
+.subtitle,.section-sub,.family-card p,.event p,.map p,.family-blessing p{color:#66502e!important}
+.family-card h3,.event h3,.map h3,.family-blessing h3{color:#805b20!important}
+.unit{border-color:#c69b4c!important}
+.num{color:#805b20!important}
+.primary{color:#4c391f;background:linear-gradient(180deg,#fff8df,#d9b66d)}
+.mandap{filter:drop-shadow(0 8px 18px #9b773344)}
+.frame{background:linear-gradient(135deg,#fff,#ead8b2);border:2px solid #bd9145;box-shadow:0 12px 35px #98733833,0 0 0 5px #fff9ed}
+.frame:after{content:"❦  ✧  ❦";display:block;color:#b88935;letter-spacing:.35em;padding:8px;font-size:18px}
+.floral-corner{position:absolute;z-index:1;color:#b88935;font-size:30px;line-height:1;opacity:.72;pointer-events:none;text-shadow:0 2px 5px #d8b66b55}
+.floral-corner.tl{top:8px;left:10px}.floral-corner.tr{top:8px;right:10px;transform:scaleX(-1)}
+.floral-corner.bl{bottom:8px;left:10px;transform:scaleY(-1)}.floral-corner.br{bottom:8px;right:10px;transform:scale(-1)}
+.peacock-feathers{color:#247f78;text-shadow:0 1px 4px #d3b46b;font-size:22px;letter-spacing:.2em;margin:8px auto}
+.floating-diya{position:fixed;z-index:6;bottom:18px;font-size:25px;pointer-events:none;filter:drop-shadow(0 0 8px #f6ad32);animation:diyaFloat 3.2s ease-in-out infinite alternate}
+.floating-diya.left{left:18px}.floating-diya.right{right:18px;animation-delay:1.3s}
+@keyframes diyaFloat{from{transform:translateY(0) scale(.96);filter:drop-shadow(0 0 4px #e99a25)}to{transform:translateY(-10px) scale(1.06);filter:drop-shadow(0 0 13px #ffbd45)}}
+.invitation-opening{animation:envelopeOpen .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+@keyframes envelopeOpen{0%{opacity:0;clip-path:inset(0 0 88% 0);transform:translateY(12px) scale(.985)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-3px) scale(1.005)}100%{opacity:1;clip-path:inset(0);transform:none}}
+@media(max-width:560px){.floating-diya{font-size:20px;bottom:12px}.floral-corner{font-size:23px}.garden-vine{font-size:20px;opacity:.42}.garden-vine.left{left:0}.garden-vine.right{right:0}}
+
+
+/* White Floral Garden: clearly visible white blossoms, soft leaves and ivory paper */
+body{background-color:#fffdf9;background-image:
+ radial-gradient(ellipse at 8% 10%,#f7e9e5 0,transparent 22%),
+ radial-gradient(ellipse at 92% 24%,#e9f0e5 0,transparent 23%),
+ radial-gradient(ellipse at 12% 76%,#f6e9e4 0,transparent 22%),
+ radial-gradient(ellipse at 88% 88%,#e9f0e5 0,transparent 23%),
+ radial-gradient(circle at 18px 18px,#fff 0 5px,transparent 6px),
+ radial-gradient(circle at 30px 18px,#fff 0 5px,transparent 6px),
+ radial-gradient(circle at 24px 8px,#fff 0 5px,transparent 6px),
+ radial-gradient(circle at 24px 28px,#fff 0 5px,transparent 6px),
+ radial-gradient(circle at 24px 18px,#e6c879 0 2px,transparent 3px),
+ linear-gradient(180deg,#fffefa 0%,#fffaf4 50%,#fffdf9 100%);
+ background-size:auto,auto,auto,auto,48px 48px,48px 48px,48px 48px,48px 48px,48px 48px,auto}
+body:after{border-color:#c6a45e88}
+.hero,section{background-color:#fffdf9;background-image:
+ radial-gradient(circle at 12% 18%,#fff 0 4px,transparent 5px),
+ radial-gradient(circle at 16% 21%,#fff 0 4px,transparent 5px),
+ radial-gradient(circle at 14% 14%,#fff 0 4px,transparent 5px),
+ radial-gradient(circle at 14% 18%,#e5c36e 0 2px,transparent 3px),
+ radial-gradient(ellipse at 92% 82%,#e7eee2 0,transparent 24%),
+ linear-gradient(135deg,#fffefaee,#fbf6edee)}
+section>* , .hero>*{position:relative;z-index:1}
+.garden-vine{position:fixed;top:15%;bottom:13%;z-index:2;pointer-events:none;color:#b6a06b;font-size:clamp(22px,4vw,38px);line-height:2.25;text-align:center;opacity:.62;text-shadow:0 1px 0 #fff,0 0 8px #fff;filter:drop-shadow(0 2px 3px #d9cba8)}
+.garden-vine.left{left:3px}.garden-vine.right{right:3px;transform:scaleX(-1)}
+.garden-vine:before{content:"";position:absolute;top:10px;bottom:10px;left:50%;width:2px;background:linear-gradient(transparent,#a9b99a,#c8a96b,#a9b99a,transparent);z-index:-1}
+.family-tree{max-width:850px;margin:24px auto;padding:22px 14px;border:1px solid #d8bd83;border-radius:18px;background:linear-gradient(145deg,#fffefa,#f4ead7);box-shadow:0 10px 26px #8b6b3218}
+.family-tree-title{font-size:22px;color:#805b20;margin:0 0 16px}
+.tree-couple{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.tree-branch{padding:14px 10px;border:1px solid #d8bd83;border-radius:12px;background:#fffdf8;color:#66502e;line-height:1.8}
+.tree-heart{font-size:25px;color:#b88935}
+.gallery-note{color:#876b3b;font-size:14px;margin:12px auto}
+.welcome-card{max-width:780px;margin:24px auto;padding:26px 18px;border:1px solid #d8bd83;border-radius:18px;background:linear-gradient(135deg,#fffefa,#f5ead7);box-shadow:0 10px 30px #8b6b3218}
+.welcome-card h2{font-weight:500;color:#805b20}
+.welcome-card p{line-height:1.9;color:#66502e}
+.thankyou{padding:42px 18px;background:linear-gradient(135deg,#fffefa,#f2e5cc);border-top:1px solid #d8bd83}
+.thankyou .ornament{font-size:25px;color:#b88935;letter-spacing:.3em}
+@media(max-width:560px){.quick-nav{gap:5px}.quick-nav a{font-size:11px;padding:6px 9px}.tree-couple{grid-template-columns:1fr}.tree-heart{transform:rotate(90deg)}}
+
+
+/* Requested enhancements: dimensional names, white petal shower, floral dividers and photo gallery */
+.hero h1{color:#8a641f;text-shadow:0 1px 0 #fff8df,0 2px 8px #c99d4b44;}
+.hero .names{color:#8a641f;text-shadow:none;letter-spacing:normal;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .65s both;}
+.floral-divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:18px auto 24px;color:#b88935;font-size:20px;letter-spacing:.18em;}
+.floral-divider:before,.floral-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c8a45b);}
+.floral-divider:after{background:linear-gradient(90deg,#c8a45b,transparent);}
+.white-petal{position:fixed;top:-35px;z-index:9;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 1px 4px #c9b77d,0 0 9px #fff;animation:whitePetalFall linear forwards;}
+@keyframes whitePetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}12%{opacity:.95}100%{opacity:0;transform:translate3d(var(--petal-drift),110vh,0) rotate(540deg) scale(1.15)}}
+.photo-slideshow{position:relative;overflow:hidden;border-radius:5px;}
+.photo-slideshow img{animation:photoKenBurns 12s ease-in-out infinite alternate;opacity:1;transition:opacity .65s ease,transform .65s ease;}
+.photo-slideshow img.slide-fade{opacity:0;transform:scale(.985);}
+@keyframes photoKenBurns{from{transform:scale(1)}to{transform:scale(1.055)}}
+.count-wrap{animation:countGlow 3s ease-in-out infinite, countPulse 5s ease-in-out infinite;}
+@keyframes countPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.white-petal,.photo-slideshow img,.hero .names,.count-wrap{animation:none!important}}
+
+
+/* Selected additions: diya flame, highlighted wedding date, grand closing */
+.diya{position:relative;filter:drop-shadow(0 0 5px #ffb52e)}
+.wedding-date-highlight{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #c49a4c;border-radius:14px;background:linear-gradient(135deg,#fffefa,#f4e5c4,#fffdf7);box-shadow:0 5px 18px #b8893533,inset 0 0 0 3px #fff9e9;padding:13px 24px;animation:dateGlow 3s ease-in-out infinite}
+.wedding-date-highlight .date-label{font:10px Arial,sans-serif;letter-spacing:.24em;color:#a77a2d}
+.wedding-date-highlight strong{font:700 clamp(18px,4.6vw,25px) Arial,sans-serif;letter-spacing:.12em;color:#805b20}
+.wedding-date-highlight span:last-child{font-size:16px;color:#805b20;letter-spacing:.08em}
+@keyframes dateGlow{0%,100%{box-shadow:0 5px 18px #b8893522,inset 0 0 0 3px #fff9e9}50%{box-shadow:0 6px 25px #b8893570,inset 0 0 0 3px #fff9e9}}
+.thankyou{position:relative;overflow:hidden;animation:closingReveal 1.2s ease both;}
+.thankyou:before,.thankyou:after{content:"❀";position:absolute;top:18px;color:#c49a4c88;font-size:35px;animation:closingFloat 4s ease-in-out infinite alternate}
+.thankyou:before{left:8%}.thankyou:after{right:8%;animation-delay:-2s}
+.thankyou .ornament{animation:closingGlow 3s ease-in-out infinite alternate}
+.thankyou h2{letter-spacing:.12em;text-shadow:0 2px 0 #fff,0 4px 10px #b8893555}
+.thankyou p{max-width:620px;margin:12px auto}
+@keyframes closingReveal{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes closingFloat{from{transform:translateY(0) rotate(-8deg);opacity:.55}to{transform:translateY(9px) rotate(8deg);opacity:1}}
+@keyframes closingGlow{from{text-shadow:0 0 2px #d7b66c}to{text-shadow:0 0 13px #d7b66c}}
+
+
+
+/* Royal enhancements: monogram, mandala, corner filigree, sparkles, curtain reveal and wishes form */
+.monogram{width:78px;height:78px;margin:8px auto 16px;border:2px double #bd984c;border-radius:50%;display:grid;place-items:center;grid-template-columns:auto auto auto;gap:3px;background:radial-gradient(circle,#fffefa,#f3e6c9);color:#8a641f;font:700 22px Georgia,serif;box-shadow:0 0 0 5px #fff8e8,0 0 22px #c7a45b77;text-shadow:0 2px 0 white;animation:monogramPulse 3s ease-in-out infinite}
+.monogram span{font-size:15px;color:#b88935}
+.mandap:before{content:"✺";position:absolute;z-index:0;top:65px;left:50%;transform:translateX(-50%);font-size:clamp(95px,24vw,150px);line-height:1;color:#c5a65e33;text-shadow:0 0 18px #d7bd7c88;animation:mandalaSpin 36s linear infinite;pointer-events:none}
+.floral-corner{color:#b99a5a;text-shadow:0 1px 0 #fff,0 0 8px #d7c28e;filter:drop-shadow(0 2px 2px #cdbb91)}
+.sparkle{position:fixed;z-index:7;pointer-events:none;color:#c9a34e;text-shadow:0 0 8px #f6dfa0;animation:sparkleDrift 7s linear infinite;opacity:0}
+.invitation-opening{will-change:clip-path,opacity}
+
+/* Keep the envelope perfectly centered on every screen size */
+.envelope-transition{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important;overflow:hidden!important;}
+.envelope-transition .envelope-art{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;flex:0 0 auto!important;margin:auto!important;}
+/* Royal envelope overlay: appears only after the guest taps to open */
+.envelope-transition{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffefa 0%,#f6ecd8 72%,#e8d5ad 100%);opacity:1;transition:opacity .45s ease;}
+.envelope-transition.hide{opacity:0;pointer-events:none}
+.envelope-art{position:relative;width:min(78vw,360px);height:220px;filter:drop-shadow(0 16px 24px #80602b33);animation:envelopeRise .5s ease both}
+.envelope-back{position:absolute;inset:0;border:2px solid #c6a45e;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f0e2c5);}
+.envelope-letter{position:absolute;left:9%;right:9%;bottom:14px;height:76%;border:1px solid #d5b66e;background:#fffdf7;border-radius:5px;display:grid;place-items:center;color:#805b20;font:22px Georgia,serif;animation:letterLift 1.25s .32s cubic-bezier(.2,.75,.25,1) both;}
+.envelope-flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#f8edda,#e6d1a5);border:2px solid #c6a45e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:flapOpen 1s .12s cubic-bezier(.2,.7,.2,1) forwards;z-index:2;}
+@keyframes envelopeRise{from{transform:translateY(18px) scale(.92);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes flapOpen{to{transform:rotateX(180deg);opacity:.25}}
+@keyframes letterLift{0%{transform:translateY(0)}70%,100%{transform:translateY(-28px)}}
+/* Decorative corner ornaments and cinematic footer reveal */
+.hero .floral-corner,.thankyou .floral-corner{font-size:34px;opacity:.82;animation:cornerGlimmer 4s ease-in-out infinite alternate}
+.hero .floral-corner.tr,.thankyou .floral-corner.tr{animation-delay:-2s}
+@keyframes cornerGlimmer{from{opacity:.48;filter:drop-shadow(0 0 1px #d8b66b)}to{opacity:1;filter:drop-shadow(0 0 9px #d8b66b)}}
+.thankyou{opacity:.35;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.thankyou.cinematic-visible{opacity:1;transform:translateY(0);animation:closingReveal 1.4s ease both}
+.family-blessing{animation:blessingReveal 1.1s ease both}
+.map .btn{position:relative;overflow:hidden;box-shadow:0 0 14px #c7a45b66;animation:venuePulse 2.8s ease-in-out infinite}
+.wishes-card{max-width:650px;margin:24px auto;padding:24px 18px;border:1px solid #d8bd83;border-radius:16px;background:linear-gradient(145deg,#fffefa,#f4ead7);box-shadow:0 10px 26px #8b6b3218;text-align:left}
+.wishes-card p{text-align:center;color:#66502e}.wishes-card label{display:block;margin:12px 0 6px;color:#805b20;font-weight:bold}.wishes-card input,.wishes-card textarea{width:100%;padding:12px;border:1px solid #d8bd83;border-radius:8px;background:#fffefa;color:#4c391f;font:16px Georgia,serif}.wishes-card textarea{resize:vertical}.wish-submit{background:linear-gradient(135deg,#fff3d0,#d9b86e)!important;color:#634719!important;cursor:pointer}.wish-note{font-size:12px!important;color:#8b7652!important}.wish-result{display:none;padding:14px;margin-top:14px;border:1px dashed #c7a45b;border-radius:8px;color:#634719;white-space:pre-wrap;text-align:center}.wish-result.show{display:block}
+.thankyou{background:radial-gradient(ellipse at 50% 0%,#fff 0,#f8efdE 55%,#fffaf2 100%);}
+@keyframes monogramPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 5px #fff8e8,0 0 18px #c7a45b55}50%{transform:scale(1.06);box-shadow:0 0 0 7px #fff8e8,0 0 28px #c7a45baa}}
+@keyframes mandalaSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes sparkleDrift{0%{opacity:0;transform:translateY(0) scale(.6) rotate(0)}15%,75%{opacity:.8}100%{opacity:0;transform:translateY(100vh) scale(1.2) rotate(180deg)}}
+@keyframes curtainOpen{0%{clip-path:inset(0 48% 0 48%);opacity:.2}100%{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes blessingReveal{from{opacity:0;transform:translateY(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes venuePulse{0%,100%{box-shadow:0 0 8px #c7a45b55}50%{box-shadow:0 0 22px #c7a45baa}}
+@media(prefers-reduced-motion:reduce){.monogram,.mandap:before,.sparkle,.family-blessing,.map .btn,.envelope-flap,.envelope-letter,.envelope-art,.thankyou,.hero .floral-corner{animation:none!important;transition:none!important}}
+
+
+/* Strong cinematic closing: card rises, blooms and settles into view */
+.cinematic-ending{padding:58px 18px 64px!important;min-height:330px;display:grid;place-items:center;opacity:0;transform:translateY(42px) scale(.97);filter:blur(5px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s ease;}
+.cinematic-ending.cinematic-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+.ending-card{position:relative;width:min(100%,680px);padding:30px 20px;border:1px solid #c9a75f;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f5ead4 55%,#fffdf7);box-shadow:0 12px 35px #9b78352b,inset 0 0 0 5px #fff9eb;text-align:center;overflow:hidden;}
+.ending-card:before,.ending-card:after{content:"❀";position:absolute;color:#c29b4f55;font-size:70px;top:50%;transform:translateY(-50%);animation:endingFlower 5s ease-in-out infinite alternate;}
+.ending-card:before{left:-12px}.ending-card:after{right:-12px;animation-delay:-2.5s}
+.ending-burst{color:#bd913d;font-size:22px;letter-spacing:.3em;margin-bottom:12px;animation:endingSpark 2.8s ease-in-out infinite;}
+.ending-monogram{margin:8px auto 10px;color:#8a641f;font:500 34px Georgia,serif;letter-spacing:.12em;}
+.ending-monogram span{color:#c49a4c;font-size:26px}
+.ending-names{margin:14px auto 4px;color:#805b20;font:500 clamp(25px,6vw,38px) Georgia,serif;letter-spacing:.04em;}
+.cinematic-visible .ending-card{animation:endingCardEnter 1.35s cubic-bezier(.2,.8,.2,1) both;}
+.cinematic-visible .ending-burst{animation:endingSpark 2.8s ease-in-out infinite,endingBurstIn 1.4s .35s both;}
+@keyframes endingCardEnter{0%{opacity:0;transform:translateY(35px) scale(.92);box-shadow:0 0 0 #c49a4c00}65%{opacity:1;transform:translateY(-5px) scale(1.015);box-shadow:0 15px 45px #c49a4c55}100%{opacity:1;transform:translateY(0) scale(1);box-shadow:0 12px 35px #9b78352b}}
+@keyframes endingFlower{from{opacity:.25;rotate:-12deg}to{opacity:.8;rotate:12deg}}
+@keyframes endingSpark{0%,100%{opacity:.45;text-shadow:0 0 2px #e3c77e}50%{opacity:1;text-shadow:0 0 16px #d3a94f}}
+@keyframes endingBurstIn{from{transform:scale(.5);letter-spacing:.8em;opacity:0}to{transform:scale(1);letter-spacing:.3em;opacity:1}}
+@media(prefers-reduced-motion:reduce){.cinematic-ending,.ending-card,.ending-burst,.ending-card:before,.ending-card:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none}}
+
+
+/* Slow, visible two-panel royal curtain reveal */
+#invitation.show{animation:reveal 1.2s ease both!important;clip-path:none!important}
+.invitation-opening{animation:reveal 1.2s ease both!important}
+.curtain-stage{position:fixed;inset:0;z-index:990;display:flex;overflow:hidden;pointer-events:none;perspective:1200px}
+.curtain-panel{position:relative;width:50%;height:100%;flex:0 0 50%;background:repeating-linear-gradient(90deg,#8e1e2c 0,#a52a38 7%,#741522 14%,#b53a45 21%,#7e1826 29%);box-shadow:inset 0 0 38px #3d0710,inset -12px 0 22px #e8bd6255;transition:transform 5.4s cubic-bezier(.62,0,.25,1);will-change:transform}
+.curtain-panel:before{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#b98b3b,#fff0b3,#8e6425);opacity:.9}
+.curtain-panel.left:before{right:0}.curtain-panel.right:before{left:0}
+.curtain-panel:after{content:"❧   ✿   ❧";position:absolute;top:45%;color:#f4d58a;font-size:clamp(20px,4vw,38px);text-shadow:0 2px 8px #4b1018;writing-mode:vertical-rl;letter-spacing:.35em;opacity:.9}
+.curtain-panel.left:after{right:22px}.curtain-panel.right:after{left:22px;transform:rotate(180deg)}
+.curtain-stage.open .curtain-panel.left{transform:translateX(-101%)}
+.curtain-stage.open .curtain-panel.right{transform:translateX(101%)}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}}
+
+
+/* Added royal interaction pack: 3D wax seal, cursor sparkles, rotating mandala and celebrations */
+}
+#royalMandala{position:fixed;z-index:2;left:50%;top:50%;width:min(88vw,680px);height:min(88vw,680px);transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 2s ease;filter:drop-shadow(0 0 12px #d6ae5b55)}
+#invitation.show~#royalMandala{opacity:.075}
+#royalMandala:before,#royalMandala:after{content:"✺  ❀  ✧  ❦  ✧  ❀  ✺";position:absolute;inset:0;display:grid;place-items:center;border:1px solid #b88935;border-radius:50%;color:#a77b2b;font-size:clamp(28px,6vw,54px);letter-spacing:.12em;animation:mandalaOrbit 46s linear infinite}
+#royalMandala:after{inset:13%;border:2px dotted #c6a04c;transform:rotate(22deg);animation:mandalaOrbit 34s linear infinite reverse;content:"❀　　 ❦　　 ❀　　 ❦　　 ❀"}
+@keyframes mandalaOrbit{to{rotate:360deg}}
+.cursor-spark{position:fixed;z-index:1005;pointer-events:none;color:#d7a93d;text-shadow:0 0 8px #fff0a8,0 0 16px #d7a93d;font-size:15px;animation:cursorSpark .85s ease-out forwards}
+@keyframes cursorSpark{to{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(150deg) scale(.15)}}
+.cannon-flower{position:fixed;z-index:1001;left:var(--x);top:var(--y);font-size:clamp(18px,3vw,30px);pointer-events:none;animation:cannonFly var(--dur) cubic-bezier(.12,.65,.22,1) forwards;filter:drop-shadow(0 2px 5px #b8893588)}
+@keyframes cannonFly{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.85) rotate(var(--rot))}}
+.event-flower{position:absolute;z-index:2;top:-22px;right:12px;font-size:28px;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 5px #c89c4c66)}
+.event.flower-active .event-flower{animation:eventBloom 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes eventBloom{0%{opacity:0;transform:scale(.1) rotate(-90deg)}65%{opacity:1;transform:scale(1.35) rotate(18deg)}100%{opacity:.9;transform:scale(1) rotate(0)}}
+#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1002;pointer-events:none;opacity:0;transition:opacity .8s}
+#fireworksCanvas.active{opacity:1}
+@media(prefers-reduced-motion:reduce){#royalMandala:before,#royalMandala:after,.cursor-spark,.cannon-flower,.event-flower{animation:none!important}}
+
+
+/* Sacred wedding mandap scene */
+.mandap-experience{position:relative;isolation:isolate;overflow:hidden;padding:54px 16px 62px;text-align:center;background:radial-gradient(ellipse at 50% 68%,#ffe8a3 0,transparent 34%),linear-gradient(180deg,#fffaf0,#f4e8d0)!important}
+.mandap-experience:before{content:"";position:absolute;inset:14px;border:1px solid #d2ad60;pointer-events:none;z-index:-1}
+.mandap-scene{position:relative;width:min(100%,620px);height:330px;margin:22px auto 8px;perspective:900px}
+.mandap-drape{position:absolute;left:13%;right:13%;top:14px;height:82px;border:2px solid #c49b4c;border-bottom:0;border-radius:50% 50% 8px 8px;background:repeating-linear-gradient(90deg,#9b2635 0 12px,#c34b50 16px,#7e1c2a 25px);box-shadow:inset 0 8px 20px #f4c96b66,0 8px 15px #805b2033;transform:rotateX(-8deg)}
+.mandap-drape:after{content:"❀　❦　❀　❦　❀";position:absolute;left:0;right:0;bottom:8px;color:#ffe7a0;font-size:22px;text-shadow:0 0 8px #fff0b5}
+.mandap-post{position:absolute;top:76px;bottom:28px;width:28px;border:2px solid #d9b86c;border-radius:12px 12px 3px 3px;background:linear-gradient(90deg,#8c5b22,#f8e4a0 35%,#b78331 68%,#fff0b6);box-shadow:0 5px 12px #805b2033}
+.mandap-post:before{content:"";position:absolute;top:-12px;left:-10px;width:44px;height:18px;border-radius:50%;background:linear-gradient(#fff1b9,#b88935);border:1px solid #d9b86c}
+.mandap-post.left{left:15%}.mandap-post.right{right:15%}
+.mandap-backdrop{position:absolute;left:19%;right:19%;top:92px;bottom:28px;border:1px solid #d4b66f;background:linear-gradient(135deg,#fff9e9dd,#f3dfb4bb);box-shadow:inset 0 0 30px #d6ae5b55}
+.mandap-garland{position:absolute;top:93px;left:22%;right:22%;color:#b88935;font-size:22px;letter-spacing:.22em;animation:garlandSway 3s ease-in-out infinite alternate}
+.mandap-firepit{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:118px;height:50px;border:3px solid #bd8b39;border-radius:8px 8px 28px 28px;background:linear-gradient(180deg,#fff0b8,#c48b36);box-shadow:0 0 25px #ffc64f88}
+.mandap-flame{position:absolute;bottom:54px;left:50%;width:30px;height:52px;transform:translateX(-50%);border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8c7 0 12%,#ffbd35 34%,#f36a19 62%,transparent 70%);filter:drop-shadow(0 0 12px #ffad27);animation:holyFlame .65s ease-in-out infinite alternate}
+.mandap-flame:before,.mandap-flame:after{content:"";position:absolute;bottom:0;width:20px;height:36px;border-radius:55% 45% 55% 45%;background:linear-gradient(#fff2a5,#f68b20 65%,transparent);transform-origin:bottom;animation:holyFlame .5s ease-in-out infinite alternate-reverse}
+.mandap-flame:before{left:-12px;transform:rotate(-19deg)}.mandap-flame:after{right:-12px;transform:rotate(19deg)}
+.mandap-glow{position:absolute;bottom:2px;left:50%;width:210px;height:90px;transform:translateX(-50%);background:radial-gradient(ellipse,#ffcc5c66,transparent 70%);filter:blur(8px);animation:fireGlow 1.5s ease-in-out infinite alternate}
+.mandap-caption{color:#805b20;font-size:15px;letter-spacing:.05em}
+@keyframes holyFlame{from{transform:translateX(-50%) scale(.88) rotate(-4deg)}to{transform:translateX(-50%) scale(1.12) rotate(5deg)}}
+@keyframes fireGlow{from{opacity:.55;scale:.9}to{opacity:1;scale:1.12}}
+@keyframes garlandSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(max-width:560px){.mandap-scene{height:265px}.mandap-post{bottom:18px}.mandap-backdrop{bottom:18px}.mandap-firepit{bottom:10px;transform:translateX(-50%) scale(.85)}.mandap-flame{bottom:48px;scale:.85}.mandap-drape{left:9%;right:9%}}
+@media(prefers-reduced-motion:reduce){.mandap-flame,.mandap-glow,.mandap-garland{animation:none!important}}
+
+</style>
+</head>
+<body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
+<div class="landing" id="welcome">
+ <div class="landing-inner">
+  <div class="kicker">|| श्री गणेशाय नमः ||</div>
+  <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
+  <img class="ganesh" src="ganesh-ji.jpg" alt="श्री गणेश जी की दिव्य तस्वीर">
+  <div class="ganesh-label">मंगलमूर्ति श्री गणेश जी की कृपा से</div>
+  <div class="goldline"></div>
+  <button class="primary" id="openInvite">✧ Tap to open ✧</button>
+ </div>
+</div>
+
+<main id="invitation">
+  <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
+  <div class="goldline"></div>
+  <div class="monogram" aria-label="Harsh and Annu">H <span>♥</span> A</div>
+  <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
+  <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
+  <div class="subtitle">Wedding Invitation</div>
+  <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
+  <div class="names name-reveal delay">Harsh Annu</div>
+  <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
+  <div class="date wedding-date-highlight"><span class="date-label">SAVE THE DATE</span><strong>14 MARCH 2027</strong><span>14 मार्च 2027</span></div>
+ </header>
+
+ <section id="families"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="families">
+   <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
+   <article class="family-card"><h3>वधू पक्ष · Annu</h3><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p></article>
+  </div>
+  <div class="family-blessing">
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+   <p>बड़ों के आशीर्वाद और अपनों के स्नेह से</p>
+   <h3>आप सपरिवार सादर आमंत्रित हैं</h3>
+   <p>आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बनाएगी।</p>
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+  </div>
+ </section>
+
+ <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><div class="frame photo-slideshow"><img id="gallerySlide" src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
+ </section>
+
+ <section id="music"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">शादी का संगीत</h2><div class="section-sub">A SONG FOR THE CELEBRATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="music"><p>हमारी खुशियों के इस अवसर पर संगीत का आनंद लें।</p>
+   <audio id="weddingAudio" controls loop preload="auto" playsinline>
+    <source src="wedding-song.mp3" type="audio/mpeg">
+   </audio>
+   <p id="audioHint" class="section-sub">अगर गाना अपने आप न बजे, तो Play दबाएँ।</p>
+  </div>
+ </section>
+
+ <section id="countdown"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">शुभ विवाह की उलटी गिनती</h2><div class="section-sub">COUNTDOWN TO THE WEDDING DAY</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="count-wrap"><div class="subtitle">14 मार्च 2027 तक</div>
+   <div class="countdown">
+    <div class="unit"><span class="num" id="days">---</span><small>दिन / DAYS</small></div>
+    <div class="unit"><span class="num" id="hours">--</span><small>घंटे / HOURS</small></div>
+    <div class="unit"><span class="num" id="minutes">--</span><small>मिनट / MINUTES</small></div>
+    <div class="unit"><span class="num" id="seconds">--</span><small>सेकंड / SECONDS</small></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="guest-welcome">
+  <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <div class="welcome-card">
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+   <h2>आपका हार्दिक स्वागत है</h2>
+   <p>हर्ष और अन्नू के जीवन के इस मंगलमय अवसर पर आपकी उपस्थिति हमारे लिए सौभाग्य और प्रसन्नता का विषय होगी।</p>
+   <p><strong>कृपया पधारकर नवयुगल को अपना स्नेह और आशीर्वाद प्रदान करें।</strong></p>
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+  </div>
+ </section>
+
+ <section id="events"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="events timeline">
+   <article class="event"><span class="event-flower" aria-hidden="true">🌹</span><span class="event-flower" aria-hidden="true">🌿</span><span class="event-flower" aria-hidden="true">🌻</span><span class="event-flower" aria-hidden="true">🌼</span><time>09 MARCH 2027</time><h3>तिलक समारोह</h3><p>Tilak Ceremony</p></article>
+   <article class="event"><time>12 MARCH 2027</time><h3>हल्दी समारोह</h3><p>Haldi Ceremony</p></article>
+   <article class="event"><time>13 MARCH 2027</time><h3>मेहंदी समारोह</h3><p>Mehendi Ceremony</p></article>
+   <article class="event"><time>14 MARCH 2027</time><h3>शुभ विवाह</h3><p>Wedding Ceremony</p></article>
+  </div>
+ </section>
+
+
+ <section id="mandap" class="mandap-experience">
+  <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">शुभ विवाह मंडप</h2>
+  <div class="section-sub">A SACRED MOMENT OF LOVE & BLESSINGS</div>
+  <div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="mandap-scene" role="img" aria-label="फूलों और सुनहरी रोशनी से सजा विवाह मंडप, बीच में पवित्र अग्नि">
+   <div class="mandap-drape"></div><div class="mandap-backdrop"></div>
+   <div class="mandap-post left"></div><div class="mandap-post right"></div>
+   <div class="mandap-garland">❀　❦　❀　❦　❀</div>
+   <div class="mandap-glow"></div><div class="mandap-flame"></div><div class="mandap-firepit"></div>
+  </div>
+  <p class="mandap-caption">पवित्र अग्नि के साक्षी में, दो दिलों का नया सफ़र ❤️</p>
+ </section>
+
+ <section id="location"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <h2 class="section-title">बारात का गंतव्य</h2><div class="section-sub">BARAAT DESTINATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="map"><h3 style="color:#805b20;font-weight:500">Bablu Chanda Marriage Hall</h3>
+   <p>Nabinagar, Bihar</p>
+   <a class="btn" href="https://maps.app.goo.gl/EwxaVXkAm74XPgV76" target="_blank" rel="noopener">📍 Google Maps पर लोकेशन देखें</a>
+   <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p>
+  </div>
+ </section>
+
+ <footer class="thankyou cinematic-ending">
+  <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <div class="ending-card">
+   <div class="ending-burst" aria-hidden="true">✦　✧　✦</div>
+   <div class="ornament">❀ ❦ ❀</div>
+   <div class="ending-monogram">H <span>♡</span> A</div>
+   <h2 style="font-weight:500;color:#805b20">धन्यवाद</h2>
+   <p style="color:#66502e;line-height:1.9">आपका स्नेह, आशीर्वाद और शुभकामनाएँ हमारे लिए अनमोल हैं।<br>सादर आमंत्रित • With love and blessings</p>
+   <div class="ending-names">Harsh Annu</div>
+   <div class="ornament">❀ ❦ ❀</div>
+  </div>
+ </footer>
+</main>
+
+<script>
+const target=new Date("2027-03-14T00:00:00+05:30").getTime();
+function updateCountdown(){
+ let diff=Math.max(0,target-Date.now()),d=Math.floor(diff/86400000);diff%=86400000;
+ let h=Math.floor(diff/3600000);diff%=3600000;let m=Math.floor(diff/60000),s=Math.floor(diff%60000/1000);
+ document.getElementById("days").textContent=d;document.getElementById("hours").textContent=h;
+ document.getElementById("minutes").textContent=m;document.getElementById("seconds").textContent=s;
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+document.getElementById("openInvite").addEventListener("click",()=>{
+ const overlay=document.createElement("div");overlay.className="envelope-transition";overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';document.body.appendChild(overlay);
+ setTimeout(()=>{
+  document.getElementById("welcome").style.display="none";
+  flowerShower();whitePetalShower();launchFlowerCannons(46);
+  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
+  const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
+  const audio=document.getElementById("weddingAudio");
+  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
+  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
+ },1250);
+});
+
+
+// Soft white floral petal shower when the invitation opens
+function whitePetalShower(){
+ const petals=["✿","❀","✾","❁"];
+ for(let i=0;i<42;i++){
+  const petal=document.createElement("span");petal.className="white-petal";
+  petal.textContent=petals[Math.floor(Math.random()*petals.length)];
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.setProperty("--petal-drift",(Math.random()*180-90)+"px");
+  petal.style.animationDelay=(Math.random()*1.5)+"s";
+  petal.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(petal);setTimeout(()=>petal.remove(),9500);
+ }
+}
+
+// Soft golden particles drifting across the invitation
+for(let i=0;i<34;i++){
+ const p=document.createElement("span");p.className="gold-particle";p.textContent=i%3===0?"✧":"•";
+ p.style.left=Math.random()*100+"vw";p.style.animationDuration=(9+Math.random()*13)+"s";
+ p.style.animationDelay=(-Math.random()*20)+"s";p.style.fontSize=(7+Math.random()*13)+"px";
+ document.body.appendChild(p);
+}
+// A gentle decorative golden sparkle layer
+for(let i=0;i<12;i++){
+ const p=document.createElement("span");p.className="petal";p.textContent="✦";
+ p.style.left=Math.random()*100+"vw";p.style.animationDuration=(10+Math.random()*10)+"s";
+ p.style.animationDelay=(-Math.random()*15)+"s";p.style.fontSize=(8+Math.random()*12)+"px";
+ p.style.color="#e7bd62";document.body.appendChild(p);
+}
+// Reveal the couple photograph smoothly when it enters the screen
+const photoFrame=document.querySelector(".frame");
+// Safety fallback: keep the couple photo visible even if scroll observation is unavailable
+setTimeout(()=>photoFrame.classList.add("revealed"),2500);
+if("IntersectionObserver" in window){
+ const photoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("revealed");photoObserver.unobserve(entry.target);}
+ }),{threshold:.18});photoObserver.observe(photoFrame);
+}else{photoFrame.classList.add("revealed");}
+
+// Automatic couple photo slideshow: change image every 4 seconds
+const galleryPhotos=[
+ "harsh-annu-photo.jpg",
+ "harsh-annu-photo-2.jpg",
+ "harsh-annu-photo-3.jpg",
+ "harsh-annu-photo-4.jpg"
+];
+const galleryImage=document.getElementById("gallerySlide");
+let galleryIndex=0;
+// Preload all gallery images so transitions stay smooth
+ galleryPhotos.slice(1).forEach(src=>{const preload=new Image();preload.src=src;});
+setInterval(()=>{
+ if(!galleryImage || galleryPhotos.length<2)return;
+ galleryImage.classList.add("slide-fade");
+ setTimeout(()=>{
+  galleryIndex=(galleryIndex+1)%galleryPhotos.length;
+  galleryImage.src=galleryPhotos[galleryIndex];
+  galleryImage.onload=()=>galleryImage.classList.remove("slide-fade");
+  // If an image fails to load, keep the previous display from remaining faded
+  galleryImage.onerror=()=>galleryImage.classList.remove("slide-fade");
+ },650);
+},4000);
+
+// Flower shower when the invitation opens
+function flowerShower(){
+ const flowers=["🌸","🌼","🌺","🌹"];
+ for(let i=0;i<34;i++){
+  const f=document.createElement("span");f.className="flower-burst";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";f.style.setProperty("--drift",(Math.random()*180-90)+"px");
+  f.style.animationDelay=(Math.random()*1.8)+"s";f.style.animationDuration=(4+Math.random()*2)+"s";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),8000);
+ }
+}
+
+// Reveal the cinematic thank-you ending when guests reach the bottom
+const thankYouFooter=document.querySelector(".cinematic-ending");
+if(thankYouFooter && "IntersectionObserver" in window){
+ const endingObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("cinematic-visible");endingObserver.unobserve(entry.target);}
+ }),{threshold:0.08,rootMargin:"0px 0px -35px 0px"});
+ endingObserver.observe(thankYouFooter);
+ // Safety fallback: reveal the ending even if an older mobile browser misses the observer callback.
+ setTimeout(()=>thankYouFooter.classList.add("cinematic-visible"),12000);
+}else if(thankYouFooter){thankYouFooter.classList.add("cinematic-visible");}
+
+// Gentle golden sparkles and animated decorative layers
+for(let i=0;i<18;i++){const sp=document.createElement("span");sp.className="sparkle";sp.textContent=i%2?"✧":"✦";sp.style.left=Math.random()*100+"vw";sp.style.animationDelay=(-Math.random()*8)+"s";sp.style.animationDuration=(7+Math.random()*7)+"s";sp.style.fontSize=(9+Math.random()*13)+"px";document.body.appendChild(sp);}
+
+
+// Gentle sparkle trail follows mouse, stylus or finger movement.
+let lastSparkAt=0;
+function sparkleAt(x,y){
+ const now=Date.now();if(now-lastSparkAt<38)return;lastSparkAt=now;
+ const el=document.createElement('span');el.className='cursor-spark';el.textContent=['✦','✧','❀','·'][Math.floor(Math.random()*4)];
+ el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--sx',(Math.random()*54-27)+'px');el.style.setProperty('--sy',(Math.random()*-58-8)+'px');
+ document.body.appendChild(el);setTimeout(()=>el.remove(),900);
+}
+document.addEventListener('pointermove',e=>sparkleAt(e.clientX,e.clientY),{passive:true});
+
+// A celebratory flower cannon fires from both lower corners.
+function launchFlowerCannons(count=36){
+ const blooms=['🌸','🌼','🌺','🌹','❀','✿'];
+ for(let i=0;i<count;i++){
+  const side=i%2===0?0:1, f=document.createElement('span');f.className='cannon-flower';f.textContent=blooms[Math.floor(Math.random()*blooms.length)];
+  f.style.setProperty('--x',(side?92:8)+'vw');f.style.setProperty('--y',(82+Math.random()*12)+'vh');
+  f.style.setProperty('--dx',((Math.random()-.5)*75+(side?-22:22))+'vw');f.style.setProperty('--dy',(-35-Math.random()*58)+'vh');
+  f.style.setProperty('--rot',(Math.random()*900-450)+'deg');f.style.setProperty('--dur',(2.4+Math.random()*2.3)+'s');
+  f.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),5700);
+ }
+}
+
+// Give each ceremony its own floral bloom as it scrolls into view.
+const eventFlowerObserver=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('flower-active');launchFlowerCannons(10);eventFlowerObserver.unobserve(entry.target);}
+}),{threshold:.45}):null;
+document.querySelectorAll('.timeline .event').forEach(el=>{if(eventFlowerObserver)eventFlowerObserver.observe(el);else el.classList.add('flower-active');});
+
+// Grand fireworks finale when the thank-you section is reached.
+(function(){
+ const canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
+ let w=0,h=0,particles=[],raf=0,stopAt=0;
+ function resize(){w=canvas.width=Math.max(1,innerWidth*devicePixelRatio);h=canvas.height=Math.max(1,innerHeight*devicePixelRatio);}
+ addEventListener('resize',resize,{passive:true});resize();
+ function burst(){
+  const x=(.12+Math.random()*.76)*w,y=(.12+Math.random()*.48)*h,hue=[38,45,350,18,0][Math.floor(Math.random()*5)];
+  for(let i=0;i<68;i++){const a=Math.PI*2*i/68+Math.random()*.08,sp=(1.2+Math.random()*4.2)*devicePixelRatio;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*35,max:100,hue,size:(1+Math.random()*2.3)*devicePixelRatio});}
+ }
+ function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018*devicePixelRatio;p.vx*=.992;p.vy*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 95% 68%)`;ctx.shadowBlur=12*devicePixelRatio;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
+  if(Date.now()<stopAt){if(Math.random()<.095)burst();raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);canvas.classList.remove('active');particles=[];cancelAnimationFrame(raf);}}
+ function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+11500;for(let i=0;i<5;i++)setTimeout(burst,i*380);frame();}
+ const footer=document.querySelector('.cinematic-ending');if(footer&&'IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){finale();obs.disconnect();}},{threshold:.25});obs.observe(footer);}
+})();
+
+</script>
+</body>
+</html>
