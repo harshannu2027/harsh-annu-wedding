@@ -42,6 +42,11 @@ section{padding:52px 18px;text-align:center}
 .num{display:block;font:clamp(27px,6vw,43px) Arial,sans-serif;color:var(--gold2)}
 .unit small{font:10px Arial,sans-serif;color:#e5cda1}
 .events{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.families{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.family-card{padding:24px 16px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#581725,#2a080e)}
+.family-card h3{font-size:24px;font-weight:500;color:var(--gold2);margin:0 0 14px}
+.family-card p{margin:9px 0;color:#f3dfba;font-size:17px}
+.family-card strong{color:var(--gold)}
 .event{padding:22px 12px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#581725,#2a080e)}
 .event h3{font-size:23px;font-weight:500;color:var(--gold2);margin:9px 0}
 .event p{font:13px Arial,sans-serif;color:#ecd8b4;margin:0}
@@ -53,7 +58,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 @keyframes glow{from{transform:scale(1);filter:drop-shadow(0 0 9px #ffc65d)}to{transform:scale(1.045);filter:drop-shadow(0 0 25px #ffd36b)}}
 @keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
-@media(max-width:560px){.events{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
+@media(max-width:560px){.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
 </style>
 </head>
 <body>
@@ -79,6 +84,14 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
   <div class="date">14 MARCH 2027 · 14 मार्च 2027</div>
  </header>
+
+ <section id="families">
+  <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div>
+  <div class="families">
+   <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
+   <article class="family-card"><h3>वधू पक्ष · Annu</h3><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p></article>
+  </div>
+ </section>
 
  <section id="photo">
   <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div>
