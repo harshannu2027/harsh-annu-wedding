@@ -278,6 +278,14 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes endingFlower{from{opacity:.25;rotate:-12deg}to{opacity:.8;rotate:12deg}}
 @keyframes endingSpark{0%,100%{opacity:.45;text-shadow:0 0 2px #e3c77e}50%{opacity:1;text-shadow:0 0 16px #d3a94f}}
 @keyframes endingBurstIn{from{transform:scale(.5);letter-spacing:.8em;opacity:0}to{transform:scale(1);letter-spacing:.3em;opacity:1}}
+
+/* Enhanced grand finale: glowing couple names and a soft floral finish */
+.ending-heart{display:inline-block;color:#b88935;text-shadow:0 0 12px #e8c879;animation:endingHeartBeat 1.5s ease-in-out infinite}
+.ending-tagline{font-size:clamp(14px,3.5vw,18px);letter-spacing:.04em;color:#876b3b!important;margin:10px auto 14px!important}
+.cinematic-visible .ending-names{animation:endingNamesGlow 3s ease-in-out infinite alternate}
+@keyframes endingHeartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
+@keyframes endingNamesGlow{from{text-shadow:0 1px 0 #fff,0 0 5px #d9bd7a}to{text-shadow:0 1px 0 #fff,0 0 18px #d9ad4f}}
+@media(prefers-reduced-motion:reduce){.ending-heart,.cinematic-visible .ending-names{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.cinematic-ending,.ending-card,.ending-burst,.ending-card:before,.ending-card:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none}}
 
 
@@ -513,7 +521,8 @@ section>* , .hero>*{position:relative;z-index:1}
    <div class="ending-monogram">H <span>♡</span> A</div>
    <h2 style="font-weight:500;color:#805b20">धन्यवाद</h2>
    <p style="color:#66502e;line-height:1.9">आपका स्नेह, आशीर्वाद और शुभकामनाएँ हमारे लिए अनमोल हैं।<br>सादर आमंत्रित • With love and blessings</p>
-   <div class="ending-names">Harsh Annu</div>
+   <div class="ending-names">Harsh <span class="ending-heart">♥</span> Annu</div>
+   <p class="ending-tagline">एक नई शुरुआत, प्यार और आशीर्वाद के साथ</p>
    <div class="ornament">❀ ❦ ❀</div>
   </div>
  </footer>
@@ -672,7 +681,7 @@ document.querySelectorAll('.timeline .event').forEach(el=>{if(eventFlowerObserve
  }
  function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018*devicePixelRatio;p.vx*=.992;p.vy*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 95% 68%)`;ctx.shadowBlur=12*devicePixelRatio;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
   if(Date.now()<stopAt){if(Math.random()<.095)burst();raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);canvas.classList.remove('active');particles=[];cancelAnimationFrame(raf);}}
- function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+11500;for(let i=0;i<5;i++)setTimeout(burst,i*380);frame();launchFlowerCannons(70);}
+ function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+14500;for(let i=0;i<8;i++)setTimeout(burst,i*420);frame();whitePetalShower();flowerShower();launchFlowerCannons(96);}
  const footer=document.querySelector('.cinematic-ending');if(footer&&'IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){finale();obs.disconnect();}},{threshold:.25});obs.observe(footer);}
 })();
 
