@@ -145,8 +145,36 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 @keyframes diyaFloat{from{transform:translateY(0) scale(.96);filter:drop-shadow(0 0 4px #e99a25)}to{transform:translateY(-10px) scale(1.06);filter:drop-shadow(0 0 13px #ffbd45)}}
 .invitation-opening{animation:envelopeOpen .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
 @keyframes envelopeOpen{0%{opacity:0;clip-path:inset(0 0 88% 0);transform:translateY(12px) scale(.985)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-3px) scale(1.005)}100%{opacity:1;clip-path:inset(0);transform:none}}
-#whatsappShare{display:inline-block;margin:12px auto;padding:13px 20px;border:1px solid #b88935;border-radius:28px;background:linear-gradient(120deg,#fff8e6,#e6d09f,#fff8e6);background-size:200% 100%;color:#4c391f;text-decoration:none;font-weight:bold;box-shadow:0 5px 18px #98733822;animation:venueShine 4s linear infinite}
 @media(max-width:560px){.floating-diya{font-size:20px;bottom:12px}.floral-corner{font-size:23px}}
+
+
+/* White Floral Garden: soft ivory canvas with delicate rose-vine details */
+body{background-color:#fffdf8;background-image:
+ radial-gradient(ellipse at 8% 12%,#f5e8d5 0,transparent 26%),
+ radial-gradient(ellipse at 92% 28%,#f7ebdf 0,transparent 25%),
+ radial-gradient(ellipse at 15% 82%,#f6eadc 0,transparent 24%),
+ radial-gradient(ellipse at 85% 88%,#f5eadb 0,transparent 25%),
+ repeating-linear-gradient(135deg,#ffffff00 0 34px,#d9c69a0c 35px 36px),
+ linear-gradient(180deg,#fffefa 0%,#fbf5e9 48%,#fffdf8 100%)}
+body:after{border-color:#c6a45e66}
+.hero,section{background-color:#fffdf8;background-image:radial-gradient(circle at 8% 12%,#f4e7d555 0 2px,transparent 3px),radial-gradient(circle at 92% 80%,#e7d4ae44 0 2px,transparent 3px),linear-gradient(135deg,#fffefaee,#fbf5e9ee)}
+.floral-garden-vine{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.18;background-image:radial-gradient(ellipse at 0 0,transparent 55%,#b98a3b 56%,transparent 57%),radial-gradient(ellipse at 100% 100%,transparent 55%,#b98a3b 56%,transparent 57%);background-size:120px 120px;background-repeat:repeat}
+section>* , .hero>*{position:relative;z-index:1}
+.quick-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 10px;background:#fffaf0;border-block:1px solid #d8bd83;position:sticky;top:0;z-index:15;box-shadow:0 4px 16px #8b6b3215}
+.quick-nav a{color:#77551f;text-decoration:none;border:1px solid #d8bd83;border-radius:20px;padding:7px 12px;font:12px Arial,sans-serif;background:linear-gradient(#fffefa,#f5ead5)}
+.family-tree{max-width:850px;margin:24px auto;padding:22px 14px;border:1px solid #d8bd83;border-radius:18px;background:linear-gradient(145deg,#fffefa,#f4ead7);box-shadow:0 10px 26px #8b6b3218}
+.family-tree-title{font-size:22px;color:#805b20;margin:0 0 16px}
+.tree-couple{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.tree-branch{padding:14px 10px;border:1px solid #d8bd83;border-radius:12px;background:#fffdf8;color:#66502e;line-height:1.8}
+.tree-heart{font-size:25px;color:#b88935}
+.gallery-note{color:#876b3b;font-size:14px;margin:12px auto}
+.welcome-card{max-width:780px;margin:24px auto;padding:26px 18px;border:1px solid #d8bd83;border-radius:18px;background:linear-gradient(135deg,#fffefa,#f5ead7);box-shadow:0 10px 30px #8b6b3218}
+.welcome-card h2{font-weight:500;color:#805b20}
+.welcome-card p{line-height:1.9;color:#66502e}
+.thankyou{padding:42px 18px;background:linear-gradient(135deg,#fffefa,#f2e5cc);border-top:1px solid #d8bd83}
+.thankyou .ornament{font-size:25px;color:#b88935;letter-spacing:.3em}
+.kalash-row{font-size:28px;color:#b88935;display:flex;justify-content:center;gap:28px;margin:10px auto;text-shadow:0 2px 8px #d8bd8366}
+@media(max-width:560px){.quick-nav{gap:5px}.quick-nav a{font-size:11px;padding:6px 9px}.tree-couple{grid-template-columns:1fr}.tree-heart{transform:rotate(90deg)}}
 
 </style>
 </head>
@@ -165,9 +193,13 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 </div>
 
 <main id="invitation">
+ <nav class="quick-nav" aria-label="निमंत्रण के भाग">
+  <a href="#families">परिवार</a><a href="#photo">तस्वीरें</a><a href="#events">कार्यक्रम</a><a href="#location">लोकेशन</a>
+ </nav>
  <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
   <div class="kicker">॥ शुभ विवाह ॥</div><div class="goldline"></div>
   <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
+  <div class="kalash-row" aria-label="मंगल कलश">🏺　🌸　🏺</div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
@@ -189,10 +221,18 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
    <p>आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बनाएगी।</p>
    <div class="blessing-ornament">❦ ✧ ❦</div>
   </div>
+  <div class="family-tree">
+   <h3 class="family-tree-title">❦ हमारा परिवार ❦</h3>
+   <div class="tree-couple">
+    <div class="tree-branch"><strong>वर पक्ष · Harsh</strong><br>Kamakhya Singh<br>Premlata Devi</div>
+    <div class="tree-heart">♥</div>
+    <div class="tree-branch"><strong>वधू पक्ष · Annu</strong><br>Vinod Singh<br>Bijanti Devi</div>
+   </div>
+  </div>
  </section>
 
  <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div>
+  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><p class="gallery-note">हर्ष और अन्नू की एक खास याद ❤️</p>
   <div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
  </section>
 
@@ -218,6 +258,17 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   </div>
  </section>
 
+ <section id="guest-welcome">
+  <span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
+  <div class="welcome-card">
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+   <h2>आपका हार्दिक स्वागत है</h2>
+   <p>हर्ष और अन्नू के जीवन के इस मंगलमय अवसर पर आपकी उपस्थिति हमारे लिए सौभाग्य और प्रसन्नता का विषय होगी।</p>
+   <p><strong>कृपया पधारकर नवयुगल को अपना स्नेह और आशीर्वाद प्रदान करें।</strong></p>
+   <div class="blessing-ornament">❦ ✧ ❦</div>
+  </div>
+ </section>
+
  <section id="events"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div>
   <div class="events timeline">
@@ -233,10 +284,16 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
   <div class="map"><h3 style="color:#805b20;font-weight:500">Hotel Bablu</h3>
    <p>Chanda, Nabinagar, Bihar</p>
    <a class="btn" href="https://maps.app.goo.gl/EwxaVXkAm74XPgV76" target="_blank" rel="noopener">📍 Google Maps पर लोकेशन देखें</a>
-   <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p><a id="whatsappShare" href="https://api.whatsapp.com/send?text=Harsh%20%26%20Annu%20Wedding%20Invitation%20%E2%9D%A4%EF%B8%8F%20https%3A%2F%2Fharshannu2027.github.io%2Fharsh-annu-wedding%2F" target="_blank" rel="noopener">💬 WhatsApp पर निमंत्रण शेयर करें</a>
+   <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p>
   </div>
  </section>
- <footer>सादर आमंत्रित • With love and blessings<br><div style="font-size:28px;margin-top:12px">Harsh ♡ Annu</div></footer>
+ <footer class="thankyou">
+  <div class="ornament">❀ ❦ ❀</div>
+  <h2 style="font-weight:500;color:#805b20">धन्यवाद</h2>
+  <p style="color:#66502e;line-height:1.8">आपका स्नेह, आशीर्वाद और शुभकामनाएँ हमारे लिए अनमोल हैं।<br>सादर आमंत्रित • With love and blessings</p>
+  <div style="font-size:30px;margin-top:12px;color:#805b20">Harsh ♡ Annu</div>
+  <div class="ornament">❀ ❦ ❀</div>
+ </footer>
 </main>
 
 <script>
