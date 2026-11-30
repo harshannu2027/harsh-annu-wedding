@@ -45,10 +45,18 @@ section:before,section:after{content:"❦";position:absolute;top:15px;color:#e7b
 section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 .name-reveal{opacity:0;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .2s forwards;text-shadow:0 0 22px #e7bd6277}
 .name-reveal.delay{animation-delay:.65s}.heart{color:#e7bd62;display:inline-block;animation:heartBeat 1.5s ease-in-out infinite}
-.mandap{width:min(78vw,340px);height:112px;margin:16px auto 18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--gold2);filter:drop-shadow(0 0 12px #e7bd6266);animation:mandapAppear 1.3s ease both}
-.mandap:before{content:"";position:absolute;bottom:8px;width:76%;height:74px;border:2px solid #e7bd62;border-bottom:0;border-radius:95px 95px 0 0;background:linear-gradient(180deg,#e7bd6218,transparent);box-shadow:inset 0 0 18px #e7bd6222}
-.mandap:after{content:"";position:absolute;bottom:0;width:92%;height:8px;border:1px solid #e7bd62;background:linear-gradient(90deg,#6b351b,#ffe9ad,#6b351b);box-shadow:0 0 12px #e7bd6277}
-.mandap-top{z-index:1;font-size:17px;letter-spacing:.12em;margin-bottom:9px}.mandap-pillars{z-index:1;font-size:21px;letter-spacing:.15em;margin-bottom:7px}.mandap-base{z-index:1;font-size:16px;margin-bottom:3px}
+.mandap{width:min(88vw,430px);height:205px;margin:22px auto 26px;position:relative;display:flex;align-items:center;justify-content:center;color:var(--gold2);filter:drop-shadow(0 0 15px #e7bd6299);animation:mandapAppear 1.3s ease both;isolation:isolate}
+.mandap .canopy{position:absolute;top:9px;left:10%;width:80%;height:70px;border:3px solid #f5d783;border-bottom:0;border-radius:150px 150px 0 0;background:radial-gradient(ellipse at 50% 100%,#ffe9ad33,transparent 68%);box-shadow:inset 0 8px 18px #e7bd6233,0 0 14px #e7bd6277}
+.mandap .canopy:before{content:"✦  ❀  ✦  ❀  ✦";position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff0b5;font-size:19px;letter-spacing:5px;text-shadow:0 0 9px #ffe9ad}
+.mandap .canopy:after{content:"";position:absolute;left:-7%;right:-7%;bottom:-5px;height:10px;border-radius:50%;background:linear-gradient(90deg,transparent,#ffe9ad,#c88c32,#ffe9ad,transparent);box-shadow:0 0 13px #e7bd62}
+.mandap .pillar{position:absolute;top:77px;bottom:19px;width:17px;border:2px solid #f2d17d;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#8a5424,#ffe9ad 45%,#9c672c);box-shadow:0 0 12px #e7bd6255}
+.mandap .pillar.left{left:17%}.mandap .pillar.right{right:17%}
+.mandap .pillar:before{content:"❀";position:absolute;top:8px;left:-5px;color:#fff0b5;font-size:17px}
+.mandap .base{position:absolute;bottom:5px;left:7%;right:7%;height:15px;border:2px solid #ffe9ad;background:linear-gradient(90deg,#78421f,#ffe9ad,#b7792b,#ffe9ad,#78421f);box-shadow:0 0 17px #e7bd6299}
+.mandap .curtain{position:absolute;top:81px;width:20%;height:83px;border:1px solid #e7bd62;background:linear-gradient(180deg,#8c2432cc,#4b0d17ee);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);opacity:.9}
+.mandap .curtain.left{left:20%}.mandap .curtain.right{right:20%}
+.mandap .mandap-sign{z-index:2;position:absolute;top:78px;padding:5px 15px;border:1px solid #ffe9ad;border-radius:30px;background:#3b0b12;color:#fff0b5;font-size:17px;letter-spacing:.1em;box-shadow:0 0 13px #e7bd6277}
+.mandap .hanging{position:absolute;top:61px;color:#ffe9ad;font-size:20px;text-shadow:0 0 9px #e7bd62}.mandap .hanging.left{left:25%}.mandap .hanging.right{right:25%}
 .family-blessing{max-width:760px;margin:30px auto 0;padding:22px 18px;border:1px solid #d8b56d88;background:linear-gradient(135deg,#4b101a,#2b080e);box-shadow:inset 0 0 22px #e7bd6215,0 8px 28px #0005}
 .family-blessing p{color:#f3dfba;line-height:1.8;margin:8px 0}.family-blessing h3{color:var(--gold2);font-weight:500;font-size:clamp(21px,4vw,29px);margin:8px 0}.blessing-ornament{color:var(--gold);letter-spacing:.3em;font-size:20px}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;align-items:stretch}
@@ -97,7 +105,7 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 @keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
 @media(max-width:700px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline:before{display:none}}
-@media(max-width:560px){.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
+@media(max-width:560px){.mandap{height:180px;width:min(94vw,380px)}.mandap .pillar.left{left:13%}.mandap .pillar.right{right:13%}.mandap .curtain.left{left:16%}.mandap .curtain.right{right:16%}.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -118,8 +126,8 @@ footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:
 <main id="invitation">
  <header class="hero">
   <div class="kicker">॥ शुभ विवाह ॥</div><div class="goldline"></div>
-  <div class="mandap" aria-label="सजावटी विवाह मंडप"><span class="mandap-top">✧ शुभ ✧</span><span class="mandap-pillars">❀　　 ❀</span><span class="mandap-base">✦</span></div>
-  <div class="subtitle">शुभ विवाह • Wedding Invitation</div>
+  <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div></div>
+  <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
   <div class="names name-reveal delay">Harsh <span class="heart">♥</span> Annu</div>
   <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
