@@ -485,10 +485,27 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes nameHeartGlow{0%,100%{transform:scale(.94);filter:brightness(.95);text-shadow:0 0 5px #ff9aa8,0 0 13px #ed617b,0 0 22px #ff8da4}50%{transform:scale(1.22);filter:brightness(1.3);text-shadow:0 0 8px #fff,0 0 18px #ff6f91,0 0 36px #f33e6c}}
 @media(max-width:560px){.gold-mandala-stage{width:min(76vw,285px);height:min(76vw,285px)}.mandala-center{width:54px;height:54px;font-size:25px}.floral-toran{margin-left:-6px;margin-right:-6px;height:72px}.toran-drops{left:1%;right:1%}}
 @media(prefers-reduced-motion:reduce){.halo-one,.halo-two,.halo-three,.name-heart,.toran-drops span{animation:none!important}}
+
+/* Golden rotating mandala behind Shri Ganesh on the welcome screen */
+.landing-inner{isolation:isolate}
+.ganesh-back-mandala{position:absolute;z-index:-1;left:50%;top:50%;width:min(88vw,470px);height:min(88vw,470px);transform:translate(-50%,-48%);pointer-events:none;display:grid;place-items:center;opacity:.72;filter:drop-shadow(0 0 12px #d4ad5d88)}
+.ganesh-ring{position:absolute;inset:0;border:2px solid #c49a48;border-radius:50%;display:grid;place-items:center;color:#a77b2b;text-shadow:0 0 8px #f8e7b3;font-size:clamp(22px,5vw,38px);white-space:nowrap;letter-spacing:.02em;mask-image:radial-gradient(circle,transparent 0 18%,#000 19% 100%)}
+.ganesh-ring:before,.ganesh-ring:after{content:"";position:absolute;inset:8%;border:1px dotted #c49a48;border-radius:50%}
+.ganesh-ring:after{inset:18%;border:1px solid #d8b96e}
+.ring-a{animation:ganeshMandalaSpin 34s linear infinite}
+.ring-b{inset:8%;border-style:dashed;border-width:1px;font-size:clamp(18px,4vw,30px);animation:ganeshMandalaSpin 26s linear infinite reverse}
+.ring-c{inset:18%;border-width:3px;border-style:double;font-size:clamp(16px,3vw,24px);animation:ganeshMandalaSpin 21s linear infinite}
+.ring-d{inset:30%;border-style:dotted;font-size:clamp(15px,2.7vw,21px);animation:ganeshMandalaSpin 17s linear infinite reverse}
+@keyframes ganeshMandalaSpin{to{rotate:360deg}}
+@media(max-width:560px){.ganesh-back-mandala{width:min(96vw,390px);height:min(96vw,390px);top:49%}}
+@media(prefers-reduced-motion:reduce){.ganesh-ring{animation:none!important}}
+
+#welcome[hidden]{display:none!important}
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
 <div class="landing" id="welcome">
+ <div class="ganesh-back-mandala" aria-hidden="true"><span class="ganesh-ring ring-a">✺　❀　✥　❀　✺　❀　✥　❀</span><span class="ganesh-ring ring-b">❋　✧　❦　✧　❋　✧　❦　✧</span><span class="ganesh-ring ring-c">✥　❀　✺　❀　✥　❀　✺　❀</span><span class="ganesh-ring ring-d">ॐ　✧　ॐ　✧　ॐ　✧</span></div>
  <div class="landing-inner">
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
   <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
@@ -515,11 +532,6 @@ section>* , .hero>*{position:relative;z-index:1}
     <div class="gold-mandala halo-three">✥</div>
     <div class="mandala-center">ॐ</div>
   </div>
-   <div class="varmala-stage" aria-label="हर्ष और अन्नू की वरमाला का सुंदर एनिमेशन">
-    <div class="varmala-garland garland-left" aria-hidden="true">🌸❀🌼❀🌸❀🌼</div>
-    <div class="varmala-center"><span>HARSH</span><b>♥</b><span>ANNU</span></div>
-    <div class="varmala-garland garland-right" aria-hidden="true">🌼❀🌸❀🌼❀🌸</div>
-   </div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
@@ -624,29 +636,40 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
-document.getElementById("openInvite").addEventListener("click",()=>{
+const openInviteButton=document.getElementById("openInvite");
+let invitationOpeningStarted=false;
+openInviteButton.addEventListener("click",()=>{
+ if(invitationOpeningStarted)return;
+ invitationOpeningStarted=true;
+ openInviteButton.disabled=true;
+ const welcome=document.getElementById("welcome");
  const lotus=document.createElement("div");
  lotus.className="lotus-opening";
  const petals=Array.from({length:8},(_,i)=>`<span class="lotus-petal" style="--lotus-angle:${i*45}deg;--lotus-delay:${i*.09}s"></span>`).join("");
  const inner=Array.from({length:6},(_,i)=>`<span class="lotus-petal inner" style="--lotus-angle:${i*60+30}deg;--lotus-delay:${.55+i*.08}s"></span>`).join("");
  lotus.innerHTML=`<div class="lotus-scene"><div class="lotus-glow"></div>${petals}${inner}<div class="lotus-core">ॐ</div><div class="lotus-title">शुभ विवाह · HARSH ♥ ANNU</div></div>`;
  document.body.appendChild(lotus);
- // Keep the fully bloomed lotus on screen for a few moments, then reveal the invitation directly.
+ // Keep the lotus for exactly 4 seconds; hide Ganesh screen before the lotus fades
+ // so the welcome screen can never flash back between the two scenes.
  setTimeout(()=>{
+  welcome.hidden=true;
   lotus.classList.add("lotus-leave");
   setTimeout(()=>{
    lotus.remove();
-   document.getElementById("welcome").style.display="none";
    flowerShower();whitePetalShower();launchFlowerCannons(46);
-   const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
-   const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
+   const curtainStage=document.createElement("div");
+   curtainStage.className="curtain-stage";
+   curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';
+   document.body.appendChild(curtainStage);
+   const invitation=document.getElementById("invitation");
+   invitation.classList.add("show","invitation-opening");
    requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
    const audio=document.getElementById("weddingAudio");
    audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
    window.scrollTo(0,0);
    setTimeout(()=>curtainStage.remove(),5700);
   },750);
- },5200);
+ },4000);
 });
 // Soft white floral petal shower when the invitation opens
 function whitePetalShower(){
