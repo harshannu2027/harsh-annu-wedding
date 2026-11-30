@@ -316,6 +316,60 @@ section>* , .hero>*{position:relative;z-index:1}
 #fireworksCanvas.active{opacity:1}
 @media(prefers-reduced-motion:reduce){#royalMandala:before,#royalMandala:after,.cursor-spark,.cannon-flower,.event-flower,.envelope-seal{animation:none!important}}
 
+
+
+/* White Floral Garden mandap – white roses, soft greenery and pastel garden styling */
+.white-garden-mandap{height:275px;width:min(94vw,500px);filter:drop-shadow(0 10px 18px #78906b33);}
+.white-garden-mandap .canopy{
+  top:8px;left:7%;width:86%;height:88px;border:0;border-radius:180px 180px 22px 22px;
+  background:linear-gradient(180deg,#fff 0%,#fffdf9 62%,#e9efe4 100%);
+  box-shadow:inset 0 8px 16px #fff,0 0 0 2px #d9d9c7,0 8px 18px #8ca17c33;
+}
+.white-garden-mandap .canopy:before{
+  content:"✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿";top:5px;color:#fff;font-size:clamp(17px,4vw,24px);
+  letter-spacing:3px;text-shadow:0 1px 3px #b8bca9,0 0 7px #fff;
+}
+.white-garden-mandap .canopy:after{
+  left:-3%;right:-3%;bottom:-12px;height:28px;border:0;border-radius:0 0 50% 50%;
+  background:radial-gradient(circle at 10px 8px,#fff 0 7px,transparent 8px) 0 0/22px 20px repeat-x,
+             radial-gradient(circle at 10px 8px,#f5f5ed 0 7px,transparent 8px) 11px 9px/22px 20px repeat-x;
+  filter:drop-shadow(0 3px 3px #b6c2a455);
+}
+.white-garden-mandap .pillar{
+  top:88px;bottom:35px;width:25px;border:1px solid #d7d9c9;border-radius:13px 13px 4px 4px;
+  background:linear-gradient(90deg,#e7e9dc,#fff 48%,#e9ecdf);
+  box-shadow:0 0 12px #fff,inset 0 0 8px #dce5d5;
+}
+.white-garden-mandap .pillar:before{content:"❀";top:10px;left:-6px;color:#fff;font-size:25px;text-shadow:0 1px 4px #9caf8c;}
+.white-garden-mandap .pillar.left{left:12%}.white-garden-mandap .pillar.right{right:12%}
+.white-garden-mandap .curtain{
+  top:94px;height:112px;width:25%;border:0;
+  background:linear-gradient(180deg,#ffffffed,#f7f8f0e8 70%,#e8efe3ee);
+  clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);
+  box-shadow:inset 0 0 18px #fff;
+}
+.white-garden-mandap .curtain.left{left:14%}.white-garden-mandap .curtain.right{right:14%}
+.white-garden-mandap .mandap-sign{
+  top:116px;padding:8px 18px;border:1px solid #c6b98e;border-radius:24px;
+  background:linear-gradient(180deg,#fff,#f2f4e9);color:#718467;font-size:17px;
+  box-shadow:0 3px 12px #9eae8b55;
+}
+.white-garden-mandap .hanging{top:78px;color:#fff;font-size:27px;text-shadow:0 1px 5px #9caf8c;}
+.white-garden-mandap .hanging.left{left:20%}.white-garden-mandap .hanging.right{right:20%}
+.white-garden-mandap .garland{top:78px;color:#fff;letter-spacing:4px;text-shadow:0 1px 5px #9caf8c;font-size:25px;}
+.white-garden-mandap .base{
+  bottom:25px;height:18px;border:1px solid #d2d7c5;border-radius:50%;
+  background:linear-gradient(90deg,#f7f8f1,#fff,#e5eadf,#fff,#f7f8f1);
+  box-shadow:0 0 15px #dce8d3;
+}
+.white-garden-mandap .peacock{font-size:29px;filter:drop-shadow(0 2px 4px #7d9b8c55);}
+.white-garden-mandap .peacock-feathers{color:#77977c;text-shadow:0 1px 3px #fff;font-size:21px;}
+.white-garden-mandap:after{
+  content:"❀  ❁  ❀  ❁  ❀";position:absolute;left:0;right:0;bottom:0;text-align:center;
+  color:#fff;font-size:20px;letter-spacing:8px;text-shadow:0 1px 5px #9caf8c;
+}
+@media(max-width:560px){.white-garden-mandap{height:205px;width:min(96vw,390px)}.white-garden-mandap .pillar{bottom:32px}.white-garden-mandap .peacock{font-size:25px}}
+
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -334,7 +388,7 @@ section>* , .hero>*{position:relative;z-index:1}
   <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
   <div class="goldline"></div>
   <div class="monogram" aria-label="Harsh and Annu">H <span>♥</span> A</div>
-  <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
+  <div class="mandap white-garden-mandap" role="img" aria-label="सफेद फूलों और हरी पत्तियों से सजा फ्लोरल गार्डन विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
@@ -439,7 +493,7 @@ function updateCountdown(){
 updateCountdown();setInterval(updateCountdown,1000);
 
 document.getElementById("openInvite").addEventListener("click",()=>{
- const overlay=document.createElement("div");overlay.className="envelope-transition";overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div><div class="envelope-seal">❦</div></div>';document.body.appendChild(overlay);
+ const overlay=document.createElement("div");overlay.className="envelope-transition";overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';document.body.appendChild(overlay);
  setTimeout(()=>{
   document.getElementById("welcome").style.display="none";
   flowerShower();whitePetalShower();launchFlowerCannons(46);
