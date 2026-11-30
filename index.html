@@ -404,6 +404,51 @@ section>* , .hero>*{position:relative;z-index:1}
 .garden-mandap-real .garden-front-flowers{position:absolute;z-index:6;bottom:5px;left:0;right:0;text-align:center;color:#fff;font-size:20px;letter-spacing:3px;text-shadow:0 1px 5px #829779;}
 @media(max-width:560px){.garden-mandap-real{height:245px!important}.garden-mandap-real .garden-roof{top:12px;height:62px}.garden-mandap-real .garden-roof:before{top:43px}.garden-mandap-real .pillar{top:68px;bottom:43px;width:20px}.garden-mandap-real .garden-back-pillar{top:73px;bottom:46px}.garden-mandap-real .garden-drape{top:75px;height:94px}.garden-mandap-real .garden-hanging{top:67px;font-size:15px}.garden-mandap-real .mandap-sign{top:125px;font-size:11px}.garden-mandap-real .garden-platform{bottom:23px;height:22px}.garden-mandap-real .garden-front-flowers{font-size:16px}}
 
+
+/* === New requested effects: magical lotus, hanging floral chandelier, varmala === */
+.lotus-opening{
+ position:fixed;inset:0;z-index:1200;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 56%,#fff 0%,#fffaf0 46%,#e8ddc4 100%);
+ opacity:1;transition:opacity .7s ease;
+}
+.lotus-opening.lotus-leave{opacity:0;pointer-events:none}
+.lotus-scene{position:relative;width:min(78vw,340px);height:min(78vw,340px);display:grid;place-items:center;filter:drop-shadow(0 12px 24px #b58b3d44)}
+.lotus-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(circle,#fff8d9 0,#f8e8b5 34%,#f8e8b500 72%);animation:lotusGlow 2.6s ease-in-out infinite}
+.lotus-petal{position:absolute;left:50%;top:50%;width:27%;height:48%;transform-origin:50% 92%;border:1px solid #e0c47e;border-radius:90% 90% 48% 48%;background:linear-gradient(180deg,#fff 0%,#fff8ee 45%,#efc9d2 100%);box-shadow:inset 0 0 13px #fff,0 3px 12px #b8893533;opacity:.15;transform:translate(-50%,-92%) rotate(var(--lotus-angle)) scaleY(.12);animation:lotusPetalOpen 1.15s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--lotus-delay)}
+.lotus-petal.inner{width:21%;height:38%;background:linear-gradient(180deg,#fff 0%,#fff4e6 55%,#e8b7c6 100%);animation-delay:calc(var(--lotus-delay) + .22s)}
+.lotus-core{position:absolute;z-index:3;top:50%;left:50%;width:25%;height:25%;transform:translate(-50%,-50%) scale(.2);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff8cf,#d9ae57 68%,#a9782c);color:#805b20;font:26px Georgia,serif;box-shadow:0 0 28px #f2cf7a;animation:lotusCoreBloom .9s .9s ease forwards}
+.lotus-title{position:absolute;top:83%;width:100%;text-align:center;color:#805b20;font:clamp(17px,4vw,23px) Georgia,serif;letter-spacing:.12em;opacity:0;animation:lotusTitleIn .8s 1.35s ease forwards}
+@keyframes lotusPetalOpen{0%{opacity:.1;transform:translate(-50%,-92%) rotate(var(--lotus-angle)) scaleY(.12)}65%{opacity:1}100%{opacity:1;transform:translate(-50%,-92%) rotate(var(--lotus-angle)) scaleY(1)}}
+@keyframes lotusCoreBloom{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes lotusGlow{50%{transform:scale(1.13);opacity:.72}}
+@keyframes lotusTitleIn{to{opacity:1;transform:translateY(0)}}
+
+.garden-mandap-real .mandap-chandelier{position:absolute;z-index:7;top:70px;left:50%;width:118px;height:105px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 3px 7px #b8a06a55)}
+.chandelier-chain{position:absolute;left:50%;top:-47px;width:2px;height:50px;background:linear-gradient(#d2b46f,#fff,#c7a45b);box-shadow:0 0 5px #d5b56e}
+.chandelier-ring{position:absolute;top:0;left:50%;transform:translateX(-50%);width:112px;height:27px;border:2px solid #d9c38c;border-radius:50%;background:linear-gradient(180deg,#fff,#f2ead8);display:grid;place-items:center;color:#fff;font-size:18px;letter-spacing:2px;text-shadow:0 1px 4px #91a183;box-shadow:0 0 14px #fff4c9}
+.chandelier-drop{position:absolute;top:21px;left:50%;transform:translateX(-50%);color:#fff;text-align:center;font-size:20px;line-height:1.03;text-shadow:0 1px 5px #91a183;animation:chandelierSway 3.4s ease-in-out infinite;filter:drop-shadow(0 0 5px #fff)}
+@keyframes chandelierSway{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+
+.varmala-stage{position:relative;width:min(92vw,470px);height:92px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-block:1px solid #d9c38c;background:linear-gradient(90deg,#fff0 0%,#fffefa99 22%,#fffefa99 78%,#fff0 100%)}
+.varmala-center{position:relative;z-index:2;display:flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid #d9c38c;border-radius:30px;background:#fffdf7;color:#805b20;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #b8893522}
+.varmala-center b{font-size:18px;color:#c27d83;animation:varmalaHeart 1.3s ease-in-out infinite}
+.varmala-garland{position:absolute;top:12px;font-size:18px;letter-spacing:-2px;white-space:nowrap;filter:drop-shadow(0 2px 3px #a78b5844)}
+.garland-left{left:4%;transform-origin:left top;animation:garlandLeft 3.8s ease-in-out infinite}
+.garland-right{right:4%;transform-origin:right top;animation:garlandRight 3.8s ease-in-out infinite}
+.varmala-caption{position:absolute;bottom:4px;left:0;right:0;color:#9b7a40;font:10px Arial,sans-serif;letter-spacing:.2em}
+@keyframes garlandLeft{0%,100%{transform:rotate(8deg) translateX(-8px)}50%{transform:rotate(-5deg) translateX(28px)}}
+@keyframes garlandRight{0%,100%{transform:rotate(-8deg) translateX(8px)}50%{transform:rotate(5deg) translateX(-28px)}}
+@keyframes varmalaHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media(max-width:560px){
+ .garden-mandap-real .mandap-chandelier{top:57px;transform:translateX(-50%) scale(.78);transform-origin:top center}
+ .varmala-stage{height:82px}.varmala-garland{font-size:14px;letter-spacing:-3px}.varmala-center{gap:6px;padding:6px 10px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lotus-petal,.lotus-core,.lotus-title,.lotus-glow,.chandelier-drop,.varmala-garland,.varmala-center b{animation:none!important;opacity:1;transform:none}
+ .lotus-petal{transform:translate(-50%,-92%) rotate(var(--lotus-angle)) scaleY(1)}
+ .lotus-core{transform:translate(-50%,-50%)}
+}
+
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -424,6 +469,7 @@ section>* , .hero>*{position:relative;z-index:1}
   <div class="monogram" aria-label="Harsh and Annu">H <span>♥</span> A</div>
   <div class="mandap white-garden-mandap garden-mandap-real" role="img" aria-label="चार सफेद फूलों से सजे स्तंभों, हरी बेलों और सफेद गुलाबों वाला विवाह मंडप">
     <div class="garden-roof"><span>❀　✿　❀　✿　❀</span></div>
+    <div class="mandap-chandelier" aria-hidden="true"><span class="chandelier-chain"></span><span class="chandelier-ring">❀　✿　❀</span><span class="chandelier-drop">❀<br>✿<br>❀</span></div>
     <div class="garden-back-pillar left"></div><div class="garden-back-pillar right"></div>
     <div class="garden-drape left"></div><div class="garden-drape right"></div>
     <div class="pillar left"></div><div class="pillar right"></div>
@@ -433,6 +479,12 @@ section>* , .hero>*{position:relative;z-index:1}
     <div class="mandap-sign">HARSH <span>♥</span> ANNU</div>
     <div class="garden-platform"><i></i><i></i><i></i></div>
     <div class="garden-front-flowers">❀　❁　❀　❁　❀　❁　❀</div>
+   </div>
+   <div class="varmala-stage" aria-label="हर्ष और अन्नू की वरमाला का सुंदर एनिमेशन">
+    <div class="varmala-garland garland-left" aria-hidden="true">🌸❀🌼❀🌸❀🌼</div>
+    <div class="varmala-center"><span>HARSH</span><b>♥</b><span>ANNU</span></div>
+    <div class="varmala-garland garland-right" aria-hidden="true">🌼❀🌸❀🌼❀🌸</div>
+    <div class="varmala-caption">✧ शुभ वरमाला ✧</div>
    </div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
@@ -539,20 +591,30 @@ function updateCountdown(){
 updateCountdown();setInterval(updateCountdown,1000);
 
 document.getElementById("openInvite").addEventListener("click",()=>{
- const overlay=document.createElement("div");overlay.className="envelope-transition";overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';document.body.appendChild(overlay);
+ const lotus=document.createElement("div");
+ lotus.className="lotus-opening";
+ const petals=Array.from({length:8},(_,i)=>`<span class="lotus-petal" style="--lotus-angle:${i*45}deg;--lotus-delay:${i*.09}s"></span>`).join("");
+ const inner=Array.from({length:6},(_,i)=>`<span class="lotus-petal inner" style="--lotus-angle:${i*60+30}deg;--lotus-delay:${.55+i*.08}s"></span>`).join("");
+ lotus.innerHTML=`<div class="lotus-scene"><div class="lotus-glow"></div>${petals}${inner}<div class="lotus-core">ॐ</div><div class="lotus-title">शुभ विवाह · HARSH ♥ ANNU</div></div>`;
+ document.body.appendChild(lotus);
  setTimeout(()=>{
-  document.getElementById("welcome").style.display="none";
-  flowerShower();whitePetalShower();launchFlowerCannons(46);
-  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
-  const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
-  const audio=document.getElementById("weddingAudio");
-  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
- },1250);
+  lotus.classList.add("lotus-leave");
+  setTimeout(()=>lotus.remove(),750);
+  const overlay=document.createElement("div");overlay.className="envelope-transition";
+  overlay.innerHTML='<div class="envelope-art"><div class="envelope-back"></div><div class="envelope-letter">H <span style="color:#b88935">♥</span> A</div><div class="envelope-flap"></div></div>';
+  document.body.appendChild(overlay);
+  setTimeout(()=>{
+   document.getElementById("welcome").style.display="none";
+   flowerShower();whitePetalShower();launchFlowerCannons(46);
+   const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
+   const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
+   requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
+   const audio=document.getElementById("weddingAudio");
+   audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
+   window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
+  },1250);
+ },2450);
 });
-
-
 // Soft white floral petal shower when the invitation opens
 function whitePetalShower(){
  const petals=["✿","❀","✾","❁"];
