@@ -69,10 +69,14 @@ footer small{display:block;margin-top:10px;color:#d8c5a5;font:11px Arial,sans-se
  <div class="music-card">
   <div class="ornament">♫</div>
   <p>प्यार और खुशियों के इस सफर में हमारे साथ संगीत का आनंद लें।<br>Tap play to listen.</p>
-  <audio controls preload="metadata">
+  <audio id="weddingAudio" controls autoplay loop preload="auto" playsinline>
    <source src="wedding-song.mp3" type="audio/mpeg">
    आपका ब्राउज़र ऑडियो चलाने में सक्षम नहीं है।
   </audio>
+  <p id="audioHint" style="font-size:13px;color:#f4dfaa;margin-top:14px">
+   अगर गाना अपने आप न बजे, तो नीचे Play दबाएँ।
+  </p>
+  <button id="startMusic" class="btn" type="button">🎵 PLAY WEDDING SONG</button>
  </div>
 </section>
 
@@ -126,6 +130,22 @@ footer small{display:block;margin-top:10px;color:#d8c5a5;font:11px Arial,sans-se
   $("minutes").textContent=String(m).padStart(2,"0");$("seconds").textContent=String(s).padStart(2,"0");
  }
  update();setInterval(update,1000);
+
+ // Try autoplay when the page opens. Browsers may block audible autoplay.
+ const audio = document.getElementById("weddingAudio");
+ const startButton = document.getElementById("startMusic");
+ const hint = document.getElementById("audioHint");
+ function startAudio(){
+   audio.play().then(()=>{
+     startButton.style.display="none";
+     hint.textContent="♪ संगीत चल रहा है";
+   }).catch(()=>{
+     startButton.style.display="inline-block";
+     hint.textContent="आपके ब्राउज़र ने ऑटो-प्ले रोका है। गाना शुरू करने के लिए Play दबाएँ।";
+   });
+ }
+ startButton.addEventListener("click", startAudio);
+ window.addEventListener("load", startAudio);
 })();
 </script>
 </body></html>
