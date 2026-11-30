@@ -202,6 +202,27 @@ section>* , .hero>*{position:relative;z-index:1}
 @keyframes countPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.white-petal,.photo-slideshow img,.hero .names,.count-wrap{animation:none!important}}
 
+
+/* Selected additions: diya flame, highlighted wedding date, grand closing */
+.diya{position:relative;filter:drop-shadow(0 0 5px #ffb52e)}
+.diya:after{content:"";position:absolute;width:9px;height:15px;left:50%;top:-10px;transform:translateX(-50%);border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 45% 65%,#fff8b7 0 18%,#ffd34e 38%,#ff8a20 72%,transparent 74%);filter:blur(.25px);transform-origin:50% 90%;animation:flameDance .55s ease-in-out infinite alternate;pointer-events:none}
+@keyframes flameDance{0%{transform:translateX(-50%) rotate(-9deg) scale(.88,.94);opacity:.82}100%{transform:translateX(-50%) rotate(10deg) scale(1.08,1.12);opacity:1}}
+.wedding-date-highlight{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #c49a4c;border-radius:14px;background:linear-gradient(135deg,#fffefa,#f4e5c4,#fffdf7);box-shadow:0 5px 18px #b8893533,inset 0 0 0 3px #fff9e9;padding:13px 24px;animation:dateGlow 3s ease-in-out infinite}
+.wedding-date-highlight .date-label{font:10px Arial,sans-serif;letter-spacing:.24em;color:#a77a2d}
+.wedding-date-highlight strong{font:700 clamp(18px,4.6vw,25px) Arial,sans-serif;letter-spacing:.12em;color:#805b20}
+.wedding-date-highlight span:last-child{font-size:16px;color:#805b20;letter-spacing:.08em}
+@keyframes dateGlow{0%,100%{box-shadow:0 5px 18px #b8893522,inset 0 0 0 3px #fff9e9}50%{box-shadow:0 6px 25px #b8893570,inset 0 0 0 3px #fff9e9}}
+.thankyou{position:relative;overflow:hidden;animation:closingReveal 1.2s ease both;}
+.thankyou:before,.thankyou:after{content:"❀";position:absolute;top:18px;color:#c49a4c88;font-size:35px;animation:closingFloat 4s ease-in-out infinite alternate}
+.thankyou:before{left:8%}.thankyou:after{right:8%;animation-delay:-2s}
+.thankyou .ornament{animation:closingGlow 3s ease-in-out infinite alternate}
+.thankyou h2{letter-spacing:.12em;text-shadow:0 2px 0 #fff,0 4px 10px #b8893555}
+.thankyou p{max-width:620px;margin:12px auto}
+@keyframes closingReveal{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes closingFloat{from{transform:translateY(0) rotate(-8deg);opacity:.55}to{transform:translateY(9px) rotate(8deg);opacity:1}}
+@keyframes closingGlow{from{text-shadow:0 0 2px #d7b66c}to{text-shadow:0 0 13px #d7b66c}}
+
+
 </style>
 </head>
 <body><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -225,7 +246,7 @@ section>* , .hero>*{position:relative;z-index:1}
   <h1 class="name-reveal">हर्ष <span class="amp">&</span> अन्नू</h1>
   <div class="names name-reveal delay">Harsh <span class="heart">♥</span> Annu</div>
   <p class="subtitle">दो दिलों का मिलन, दो परिवारों का संगम।<br>Two hearts, one beautiful beginning.</p>
-  <div class="date">14 MARCH 2027 · 14 मार्च 2027</div>
+  <div class="date wedding-date-highlight"><span class="date-label">SAVE THE DATE</span><strong>14 MARCH 2027</strong><span>14 मार्च 2027</span></div>
  </header>
 
  <section id="families"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
