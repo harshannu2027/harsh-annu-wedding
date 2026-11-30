@@ -501,6 +501,28 @@ section>* , .hero>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.ganesh-ring{animation:none!important}}
 
 #welcome[hidden]{display:none!important}
+
+
+/* Premium finishing touches: letter-by-letter names, living diya flames, floral section reveals */
+.hero .name-reveal .name-letter{display:inline-block;opacity:0;transform:translateY(18px) rotateX(-55deg) scale(.88);transform-origin:50% 100%;animation:nameLetterBloom .72s cubic-bezier(.18,.78,.22,1) forwards;animation-delay:var(--letter-delay,0s);text-shadow:0 1px 0 #fff5d8,0 3px 9px #c89b4b55}
+.hero .names .name-heart{display:inline-block;color:#c83255;text-shadow:0 0 7px #ff8da8,0 0 17px #f45b82,0 0 28px #e93668;animation:heartRadiance 1.35s ease-in-out infinite}
+@keyframes nameLetterBloom{0%{opacity:0;transform:translateY(18px) rotateX(-55deg) scale(.88);filter:blur(3px)}75%{opacity:1;transform:translateY(-2px) rotateX(8deg) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes heartRadiance{0%,100%{transform:scale(1);filter:brightness(1);text-shadow:0 0 7px #ff8da8,0 0 17px #f45b82}50%{transform:scale(1.18);filter:brightness(1.25);text-shadow:0 0 12px #ff8da8,0 0 27px #f45b82,0 0 38px #e93668}}
+/* Layered flame glow sits above each existing diya illustration. */
+.diya,.floating-diya{position:relative;isolation:isolate}
+.diya:after,.floating-diya:after{content:"";position:absolute;z-index:2;left:50%;top:2%;width:.34em;height:.62em;transform:translate(-50%,-58%) rotate(2deg);border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 72%,#fffbe0 0 17%,#ffe17a 30%,#ff9e24 57%,#f04a16 76%,transparent 79%);filter:drop-shadow(0 0 5px #ffb52e) drop-shadow(0 0 10px #ff8b24);transform-origin:50% 90%;animation:realFlame .42s ease-in-out infinite alternate}
+.diya:before,.floating-diya:before{content:"";position:absolute;z-index:1;left:50%;top:-.28em;width:.9em;height:.9em;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffd66a55 0 20%,#ffb52e22 48%,transparent 72%);filter:blur(2px);animation:flameAura 1.2s ease-in-out infinite alternate}
+@keyframes realFlame{0%{transform:translate(-54%,-58%) rotate(-8deg) scale(.88,.96)}100%{transform:translate(-46%,-62%) rotate(9deg) scale(1.08,1.12)}}
+@keyframes flameAura{from{opacity:.55;transform:translateX(-50%) scale(.8)}to{opacity:1;transform:translateX(-50%) scale(1.22)}}
+/* Section dividers bloom into view as guests scroll through the invitation. */
+.floral-divider{opacity:0;transform:translateY(13px) scale(.94);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);position:relative}
+.floral-divider:before,.floral-divider:after{transform:scaleX(.15);transition:transform 1.05s cubic-bezier(.2,.8,.2,1)}
+.floral-divider.divider-visible{opacity:1;transform:translateY(0) scale(1)}
+.floral-divider.divider-visible:before,.floral-divider.divider-visible:after{transform:scaleX(1)}
+.floral-divider.divider-visible{animation:dividerBloom .9s ease both}
+@keyframes dividerBloom{0%{filter:brightness(1.8) drop-shadow(0 0 0 #f4d58b)}55%{filter:brightness(1.35) drop-shadow(0 0 9px #e9c46e)}100%{filter:brightness(1) drop-shadow(0 0 0 #f4d58b)}}
+@media(prefers-reduced-motion:reduce){.hero .name-reveal .name-letter,.hero .names .name-heart,.diya:before,.diya:after,.floating-diya:before,.floating-diya:after,.floral-divider{animation:none!important;transition:none!important;opacity:1;transform:none}}
+
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -801,6 +823,36 @@ document.querySelectorAll('.timeline .event').forEach(el=>{if(eventFlowerObserve
   if(Date.now()<stopAt){if(Math.random()<.095)burst();raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);canvas.classList.remove('active');particles=[];cancelAnimationFrame(raf);}}
  function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+14500;for(let i=0;i<8;i++)setTimeout(burst,i*420);frame();whitePetalShower();flowerShower();launchFlowerCannons(96);}
  const footer=document.querySelector('.cinematic-ending');if(footer&&'IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){finale();obs.disconnect();}},{threshold:.25});obs.observe(footer);}
+})();
+
+
+
+// Letter-by-letter reveal for the couple's names, keeping the heart markup intact.
+(function(){
+ const nameNodes=document.querySelectorAll('.hero .name-reveal');
+ nameNodes.forEach(el=>{
+  if(el.dataset.letterized)return;el.dataset.letterized='1';
+  let count=0;
+  Array.from(el.childNodes).forEach(node=>{
+   if(node.nodeType!==Node.TEXT_NODE||!node.textContent.trim())return;
+   const frag=document.createDocumentFragment();
+   for(const ch of node.textContent){
+    if(ch===' '){frag.appendChild(document.createTextNode(' '));continue;}
+    const span=document.createElement('span');span.className='name-letter';span.textContent=ch;span.style.setProperty('--letter-delay',(count*.075)+'s');count++;frag.appendChild(span);
+   }
+   node.parentNode.replaceChild(frag,node);
+  });
+ });
+})();
+
+// Floral dividers gently bloom into view section by section.
+(function(){
+ const dividers=document.querySelectorAll('.floral-divider');
+ if(!('IntersectionObserver' in window)){dividers.forEach(el=>el.classList.add('divider-visible'));return;}
+ const dividerObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('divider-visible');dividerObserver.unobserve(entry.target);}
+ }),{threshold:.25,rootMargin:'0px 0px -35px 0px'});
+ dividers.forEach(el=>dividerObserver.observe(el));
 })();
 
 </script>
