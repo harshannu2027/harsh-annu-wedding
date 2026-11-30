@@ -281,18 +281,25 @@ section>* , .hero>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.cinematic-ending,.ending-card,.ending-burst,.ending-card:before,.ending-card:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none}}
 
 
-/* Slow, visible two-panel royal curtain reveal */
+/* Seven-second royal 3D curtain reveal: velvet folds, gold ropes and ornate fringe */
 #invitation.show{animation:reveal 1.2s ease both!important;clip-path:none!important}
 .invitation-opening{animation:reveal 1.2s ease both!important}
-.curtain-stage{position:fixed;inset:0;z-index:990;display:flex;overflow:hidden;pointer-events:none;perspective:1200px}
-.curtain-panel{position:relative;width:50%;height:100%;flex:0 0 50%;background:repeating-linear-gradient(90deg,#8e1e2c 0,#a52a38 7%,#741522 14%,#b53a45 21%,#7e1826 29%);box-shadow:inset 0 0 38px #3d0710,inset -12px 0 22px #e8bd6255;transition:transform 5.4s cubic-bezier(.62,0,.25,1);will-change:transform}
-.curtain-panel:before{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#b98b3b,#fff0b3,#8e6425);opacity:.9}
-.curtain-panel.left:before{right:0}.curtain-panel.right:before{left:0}
-.curtain-panel:after{content:"❧   ✿   ❧";position:absolute;top:45%;color:#f4d58a;font-size:clamp(20px,4vw,38px);text-shadow:0 2px 8px #4b1018;writing-mode:vertical-rl;letter-spacing:.35em;opacity:.9}
-.curtain-panel.left:after{right:22px}.curtain-panel.right:after{left:22px;transform:rotate(180deg)}
-.curtain-stage.open .curtain-panel.left{transform:translateX(-101%)}
-.curtain-stage.open .curtain-panel.right{transform:translateX(101%)}
-@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}}
+.curtain-stage{position:fixed;inset:0;z-index:990;display:flex;overflow:hidden;pointer-events:none;perspective:1600px;background:#24070c}
+.curtain-panel{position:relative;width:50%;height:100%;flex:0 0 50%;overflow:hidden;transform-style:preserve-3d;background:repeating-linear-gradient(90deg,#4e0916 0%,#7b1424 5%,#a82a39 10%,#741321 15%,#bd3d48 20%,#761321 26%,#4b0915 31%);box-shadow:inset 0 0 55px #21040b,inset 16px 0 35px #e7b95a33,inset -18px 0 28px #26040b88;transition:transform 7s cubic-bezier(.58,.02,.22,1);will-change:transform}
+.curtain-panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3%,#f4b9a014 4%,#26040b66 7%,transparent 11%),linear-gradient(90deg,#26040b66,transparent 18%,#f3a0a022 48%,#26040b55 78%,transparent);box-shadow:inset 0 0 45px #25040b;}
+.curtain-panel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:repeating-linear-gradient(90deg,#d6ad5c 0 2px,#8d6426 2px 5px,#f8df9a 5px 7px);clip-path:polygon(0 0,100% 0,100% 65%,97% 100%,94% 65%,91% 100%,88% 65%,85% 100%,82% 65%,79% 100%,76% 65%,73% 100%,70% 65%,67% 100%,64% 65%,61% 100%,58% 65%,55% 100%,52% 65%,49% 100%,46% 65%,43% 100%,40% 65%,37% 100%,34% 65%,31% 100%,28% 65%,25% 100%,22% 65%,19% 100%,16% 65%,13% 100%,10% 65%,7% 100%,4% 65%,0 100%);opacity:.95}
+.curtain-panel.left{transform-origin:left center}.curtain-panel.right{transform-origin:right center}
+.curtain-panel.left{box-shadow:inset -24px 0 32px #26040b99,inset 0 0 55px #21040b}
+.curtain-panel.right{box-shadow:inset 24px 0 32px #26040b99,inset 0 0 55px #21040b}
+.curtain-panel .gold-rope{position:absolute;top:0;bottom:18%;width:5px;background:linear-gradient(90deg,#76501a,#fff0ad,#b88935,#fff4c7,#805719);box-shadow:0 0 8px #ffdf8a}
+.curtain-panel.left .gold-rope{right:12%}.curtain-panel.right .gold-rope{left:12%}
+.curtain-panel .gold-rope:after{content:"❦";position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:clamp(26px,4vw,42px);color:#f5d98e;text-shadow:0 2px 5px #3b1010}
+.curtain-valance{position:absolute;z-index:3;top:0;left:0;right:0;height:clamp(72px,13vh,125px);background:linear-gradient(180deg,#5c0c19,#9a2431 55%,#5b0b17);border-bottom:5px double #d5ad5d;box-shadow:0 10px 24px #21040b99;clip-path:polygon(0 0,100% 0,100% 65%,96% 100%,92% 65%,88% 100%,84% 65%,80% 100%,76% 65%,72% 100%,68% 65%,64% 100%,60% 65%,56% 100%,52% 65%,48% 100%,44% 65%,40% 100%,36% 65%,32% 100%,28% 65%,24% 100%,20% 65%,16% 100%,12% 65%,8% 100%,4% 65%,0 100%)}
+.curtain-valance:before{content:"✦　❧　✧　❦　✧　❧　✦";position:absolute;inset:12px 0 auto;text-align:center;color:#f7dfa0;font-size:clamp(18px,4vw,34px);text-shadow:0 2px 8px #2c050a;letter-spacing:.12em}
+.curtain-stage.open .curtain-panel.left{transform:translate3d(-105%,0,80px) rotateY(13deg) scaleX(.94)}
+.curtain-stage.open .curtain-panel.right{transform:translate3d(105%,0,80px) rotateY(-13deg) scaleX(.94)}
+.curtain-stage.open .curtain-valance{transform:translateY(-110%);transition:transform 1.8s ease 5.1s}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}.curtain-stage.open .curtain-valance{transition-duration:.01ms}}
 
 </style>
 </head>
@@ -421,12 +428,12 @@ document.getElementById("openInvite").addEventListener("click",()=>{
  setTimeout(()=>{
   document.getElementById("welcome").style.display="none";
   flowerShower();whitePetalShower();
-  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';document.body.appendChild(curtainStage);
+  const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"><span class="gold-rope"></span></div><div class="curtain-panel right"><span class="gold-rope"></span></div><div class="curtain-valance" aria-hidden="true"></div>';document.body.appendChild(curtainStage);
   const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
   requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
   const audio=document.getElementById("weddingAudio");
   audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),5700);
+  window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),7900);
  },1250);
 });
 
