@@ -301,6 +301,34 @@ section>* , .hero>*{position:relative;z-index:1}
 .curtain-stage.open .curtain-valance{transform:translateY(-110%);transition:transform 1.8s ease 5.1s}
 @media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.01ms}.curtain-stage.open .curtain-valance{transition-duration:.01ms}}
 
+
+
+/* Cinematic royal finish: richer velvet folds, golden light, names and scroll reveals */
+.curtain-panel{background-color:#7b1424;background-image:repeating-linear-gradient(90deg,#4b0713 0%,#741321 4%,#a92b3a 8%,#6e101f 13%,#b93a47 18%,#751321 23%,#3f0711 29%);}
+.curtain-panel:before{background:repeating-linear-gradient(90deg,transparent 0 5%,#f7c66b22 6%,#26040b77 9%,transparent 13%),linear-gradient(90deg,#25040a88,transparent 22%,#f4b75c1c 50%,#26040b66 82%,transparent);}
+.curtain-stage{background:radial-gradient(ellipse at center,#f9d98b22,#24070c 75%);}
+.curtain-panel .gold-rope{z-index:2;border-radius:8px;box-shadow:0 0 7px #ffe5a0,0 0 17px #d7a94d88;}
+.curtain-panel .gold-rope:before{content:"";position:absolute;inset:0;left:-5px;width:15px;background:repeating-linear-gradient(180deg,#f6d98d 0 7px,#9a6c27 7px 11px);opacity:.7;filter:blur(2px);}
+.curtain-valance{box-shadow:0 10px 28px #21040b99,0 3px 0 #f4d58a;}
+.hero{background-image:radial-gradient(ellipse at 50% 0%,#fff8dc 0,transparent 48%),radial-gradient(ellipse at 0% 45%,#f4d58a33,transparent 35%),radial-gradient(ellipse at 100% 45%,#f4d58a33,transparent 35%),linear-gradient(145deg,#fffefa,#f2e7d2)!important;position:relative;isolation:isolate;}
+.hero:focus-within{box-shadow:inset 0 0 90px #e6bf6844;}
+.hero .name-reveal,.hero .names{background:linear-gradient(100deg,#805b20 0%,#c49a4c 24%,#fff0b3 43%,#9b7028 58%,#805b20 80%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:nameReveal 1.5s cubic-bezier(.2,.8,.2,1) both,goldTextShimmer 4.5s 1.4s ease-in-out infinite;}
+.hero .names{animation-delay:.55s,2s;}
+.hero .heart{color:#c49a4c!important;-webkit-text-fill-color:#c49a4c;filter:drop-shadow(0 0 8px #e9c56c);}
+.golden-flash{position:fixed;inset:0;z-index:1001;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff7d9dd 0%,#f4cf7777 16%,#e9b94a22 42%,transparent 68%);animation:goldFlash 1.35s ease-out forwards;}
+.burst-spark{position:fixed;z-index:1002;pointer-events:none;color:#ffe7a0;font-size:clamp(10px,2vw,20px);text-shadow:0 0 8px #ffd15a,0 0 18px #e3ad3f;animation:sparkBurst 1.15s cubic-bezier(.15,.7,.25,1) forwards;}
+.scroll-reveal{opacity:0;transform:translateY(32px) scale(.985);filter:blur(3px);transition:opacity .9s ease,transform .95s cubic-bezier(.2,.8,.2,1),filter .9s ease;}
+.scroll-reveal.scroll-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+#invitation section.scroll-visible .section-title{animation:sectionTitleGlow 1.4s ease both;}
+.cinematic-ending{will-change:opacity,transform,filter;}
+.cinematic-ending.cinematic-visible .ending-card{animation:endingCardEnter 1.35s cubic-bezier(.2,.8,.2,1) both,endingCardGlow 4s 1.35s ease-in-out infinite;}
+@keyframes goldTextShimmer{0%,100%{background-position:100% center}50%{background-position:0% center}}
+@keyframes goldFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes sparkBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) scale(.1) rotate(180deg)}}
+@keyframes sectionTitleGlow{0%{text-shadow:0 0 0 #e7bd6200}55%{text-shadow:0 0 22px #e7bd62aa}100%{text-shadow:0 1px 8px #c99d4b44}}
+@keyframes endingCardGlow{0%,100%{box-shadow:0 12px 35px #9b78352b,inset 0 0 0 5px #fff9eb}50%{box-shadow:0 14px 42px #c49a4c66,inset 0 0 0 5px #fff9eb}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;filter:none;transition:none}.golden-flash,.burst-spark{display:none}.hero .name-reveal,.hero .names{animation:none;background:none;color:#805b20!important;-webkit-text-fill-color:#805b20;}}
+
 </style>
 </head>
 <body><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -430,13 +458,28 @@ document.getElementById("openInvite").addEventListener("click",()=>{
   flowerShower();whitePetalShower();
   const curtainStage=document.createElement("div");curtainStage.className="curtain-stage";curtainStage.innerHTML='<div class="curtain-panel left"><span class="gold-rope"></span></div><div class="curtain-panel right"><span class="gold-rope"></span></div><div class="curtain-valance" aria-hidden="true"></div>';document.body.appendChild(curtainStage);
   const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{curtainStage.classList.add("open");goldenLightBurst();}));
   const audio=document.getElementById("weddingAudio");
   audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
   window.scrollTo(0,0);overlay.classList.add("hide");setTimeout(()=>overlay.remove(),500);setTimeout(()=>curtainStage.remove(),7900);
  },1250);
 });
 
+
+// Golden light burst: a brief cinematic glow and radiating sparkles
+function goldenLightBurst(){
+ const flash=document.createElement("div");flash.className="golden-flash";document.body.appendChild(flash);
+ setTimeout(()=>flash.remove(),1500);
+ const sparks=["✦","✧","❖","•"];
+ for(let i=0;i<46;i++){
+  const sp=document.createElement("span");sp.className="burst-spark";sp.textContent=sparks[i%sparks.length];
+  const angle=(Math.PI*2*i)/46;const distance=90+Math.random()*240;
+  sp.style.setProperty("--spark-x",(Math.cos(angle)*distance)+"px");
+  sp.style.setProperty("--spark-y",(Math.sin(angle)*distance)+"px");
+  sp.style.left="50%";sp.style.top="50%";sp.style.animationDelay=(Math.random()*.18)+"s";
+  document.body.appendChild(sp);setTimeout(()=>sp.remove(),1500);
+ }
+}
 
 // Soft white floral petal shower when the invitation opens
 function whitePetalShower(){
@@ -466,6 +509,16 @@ for(let i=0;i<12;i++){
  p.style.animationDelay=(-Math.random()*15)+"s";p.style.fontSize=(8+Math.random()*12)+"px";
  p.style.color="#e7bd62";document.body.appendChild(p);
 }
+// Cinematic reveal for invitation sections and their content as guests scroll
+const revealTargets=document.querySelectorAll("#invitation section, #invitation .family-card, #invitation .event, #invitation .welcome-card, #invitation .map, #invitation .music, #invitation .count-wrap");
+revealTargets.forEach(el=>el.classList.add("scroll-reveal"));
+if("IntersectionObserver" in window){
+ const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("scroll-visible");sectionObserver.unobserve(entry.target);}
+ }),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+ revealTargets.forEach(el=>sectionObserver.observe(el));
+}else{revealTargets.forEach(el=>el.classList.add("scroll-visible"));}
+
 // Reveal the couple photograph smoothly when it enters the screen
 const photoFrame=document.querySelector(".frame");
 // Safety fallback: keep the couple photo visible even if scroll observation is unavailable
