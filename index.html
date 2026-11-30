@@ -186,25 +186,39 @@ section>* , .hero>*{position:relative;z-index:1}
 .thankyou .ornament{font-size:25px;color:#b88935;letter-spacing:.3em}
 @media(max-width:560px){.quick-nav{gap:5px}.quick-nav a{font-size:11px;padding:6px 9px}.tree-couple{grid-template-columns:1fr}.tree-heart{transform:rotate(90deg)}}
 
+
+/* Requested enhancements: dimensional names, white petal shower, floral dividers and photo gallery */
+.hero h1,.hero .names{color:#8a641f;text-shadow:0 1px 0 #fff8df,0 2px 0 #d9b86e,0 4px 0 #a77a2d,0 7px 12px #87652c55,0 0 20px #f4dfa8;}
+.hero .names{animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) .65s both,nameShimmer 3.8s ease-in-out 2s infinite alternate;}
+.floral-divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:520px;margin:18px auto 24px;color:#b88935;font-size:20px;letter-spacing:.18em;}
+.floral-divider:before,.floral-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c8a45b);}
+.floral-divider:after{background:linear-gradient(90deg,#c8a45b,transparent);}
+.white-petal{position:fixed;top:-35px;z-index:9;pointer-events:none;color:#fff;font-size:18px;text-shadow:0 1px 4px #c9b77d,0 0 9px #fff;animation:whitePetalFall linear forwards;}
+@keyframes whitePetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}12%{opacity:.95}100%{opacity:0;transform:translate3d(var(--petal-drift),110vh,0) rotate(540deg) scale(1.15)}}
+.photo-slideshow{position:relative;overflow:hidden;border-radius:5px;}
+.photo-slideshow img{animation:photoKenBurns 12s ease-in-out infinite alternate;}
+@keyframes photoKenBurns{from{transform:scale(1)}to{transform:scale(1.055)}}
+.count-wrap{animation:countGlow 3s ease-in-out infinite, countPulse 5s ease-in-out infinite;}
+@keyframes countPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.white-petal,.photo-slideshow img,.hero .names,.count-wrap{animation:none!important}}
+
 </style>
 </head>
 <body><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
 <div class="landing" id="welcome">
  <div class="landing-inner">
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
+  <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
   <img class="ganesh" src="ganesh-ji.jpg" alt="श्री गणेश जी की दिव्य तस्वीर">
   <div class="ganesh-label">मंगलमूर्ति श्री गणेश जी की कृपा से</div>
   <div class="goldline"></div>
-  <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
-  <div class="goldline"></div>
-  <button class="primary" id="openInvite">✧ हमारा विवाह निमंत्रण देखें ✧</button>
-  <div class="hint">Tap to open the invitation & start the wedding music</div>
+  <button class="primary" id="openInvite">✧ Tap to open ✧</button>
  </div>
 </div>
 
 <main id="invitation">
   <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
-  <div class="kicker">॥ शुभ विवाह ॥</div><div class="goldline"></div>
+  <div class="goldline"></div>
   <div class="mandap" role="img" aria-label="सुनहरी सजावट वाला विवाह मंडप"><div class="canopy"></div><div class="pillar left"></div><div class="pillar right"></div><div class="curtain left"></div><div class="curtain right"></div><div class="mandap-sign">✧ शुभ विवाह ✧</div><span class="hanging left">❀</span><span class="hanging right">❀</span><div class="base"></div><div class="garland">❀ ❀ ❀ ❀ ❀</div><div class="peacock" aria-hidden="true">🦚　🦚　🦚</div><div class="peacock-feathers">❧　🦚　❧</div></div>
   <div class="diya-row" aria-label="जलते हुए दीपक"><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span></div>
   <div class="subtitle">Wedding Invitation</div>
@@ -215,7 +229,7 @@ section>* , .hero>*{position:relative;z-index:1}
  </header>
 
  <section id="families"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div>
+  <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="families">
    <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
    <article class="family-card"><h3>वधू पक्ष · Annu</h3><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p></article>
@@ -227,23 +241,15 @@ section>* , .hero>*{position:relative;z-index:1}
    <p>आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बनाएगी।</p>
    <div class="blessing-ornament">❦ ✧ ❦</div>
   </div>
-  <div class="family-tree">
-   <h3 class="family-tree-title">❦ हमारा परिवार ❦</h3>
-   <div class="tree-couple">
-    <div class="tree-branch"><strong>वर पक्ष · Harsh</strong><br>Kamakhya Singh<br>Premlata Devi</div>
-    <div class="tree-heart">♥</div>
-    <div class="tree-branch"><strong>वधू पक्ष · Annu</strong><br>Vinod Singh<br>Bijanti Devi</div>
-   </div>
-  </div>
  </section>
 
  <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><p class="gallery-note">हर्ष और अन्नू की एक खास याद ❤️</p>
-  <div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
+  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><p class="gallery-note">और तस्वीरें जोड़ने पर यह Gallery अपने आप Slideshow बनेगी।</p>
+  <div class="frame photo-slideshow"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
  </section>
 
  <section id="music"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">शादी का संगीत</h2><div class="section-sub">A SONG FOR THE CELEBRATION</div>
+  <h2 class="section-title">शादी का संगीत</h2><div class="section-sub">A SONG FOR THE CELEBRATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="music"><p>हमारी खुशियों के इस अवसर पर संगीत का आनंद लें।</p>
    <audio id="weddingAudio" controls loop preload="auto" playsinline>
     <source src="wedding-song.mp3" type="audio/mpeg">
@@ -253,7 +259,7 @@ section>* , .hero>*{position:relative;z-index:1}
  </section>
 
  <section id="countdown"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">शुभ विवाह की उलटी गिनती</h2><div class="section-sub">COUNTDOWN TO THE WEDDING DAY</div>
+  <h2 class="section-title">शुभ विवाह की उलटी गिनती</h2><div class="section-sub">COUNTDOWN TO THE WEDDING DAY</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="count-wrap"><div class="subtitle">14 मार्च 2027 तक</div>
    <div class="countdown">
     <div class="unit"><span class="num" id="days">---</span><small>दिन / DAYS</small></div>
@@ -276,7 +282,7 @@ section>* , .hero>*{position:relative;z-index:1}
  </section>
 
  <section id="events"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div>
+  <h2 class="section-title">शुभ कार्यक्रम</h2><div class="section-sub">WEDDING CELEBRATIONS</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="events timeline">
    <article class="event"><time>09 MARCH 2027</time><h3>तिलक समारोह</h3><p>Tilak Ceremony</p></article>
    <article class="event"><time>12 MARCH 2027</time><h3>हल्दी समारोह</h3><p>Haldi Ceremony</p></article>
@@ -286,9 +292,9 @@ section>* , .hero>*{position:relative;z-index:1}
  </section>
 
  <section id="location"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">बारात का गंतव्य</h2><div class="section-sub">BARAAT DESTINATION</div>
-  <div class="map"><h3 style="color:#805b20;font-weight:500">Hotel Bablu</h3>
-   <p>Chanda, Nabinagar, Bihar</p>
+  <h2 class="section-title">बारात का गंतव्य</h2><div class="section-sub">BARAAT DESTINATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
+  <div class="map"><h3 style="color:#805b20;font-weight:500">Bablu Chanda Marriage Hall</h3>
+   <p>Nabinagar, Bihar</p>
    <a class="btn" href="https://maps.app.goo.gl/EwxaVXkAm74XPgV76" target="_blank" rel="noopener">📍 Google Maps पर लोकेशन देखें</a>
    <p class="section-sub">यह लिंक बारात के गंतव्य के लिए है।</p>
   </div>
@@ -315,11 +321,27 @@ updateCountdown();setInterval(updateCountdown,1000);
 document.getElementById("openInvite").addEventListener("click",()=>{
  document.getElementById("welcome").style.display="none";
  flowerShower();
+ whitePetalShower();
  const invitation=document.getElementById("invitation");invitation.classList.add("show","invitation-opening");
  const audio=document.getElementById("weddingAudio");
  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
  window.scrollTo(0,0);
 });
+
+
+// Soft white floral petal shower when the invitation opens
+function whitePetalShower(){
+ const petals=["✿","❀","✾","❁"];
+ for(let i=0;i<42;i++){
+  const petal=document.createElement("span");petal.className="white-petal";
+  petal.textContent=petals[Math.floor(Math.random()*petals.length)];
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.setProperty("--petal-drift",(Math.random()*180-90)+"px");
+  petal.style.animationDelay=(Math.random()*1.5)+"s";
+  petal.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(petal);setTimeout(()=>petal.remove(),9500);
+ }
+}
 
 // Soft golden particles drifting across the invitation
 for(let i=0;i<34;i++){
