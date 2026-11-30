@@ -13,11 +13,11 @@ body{margin:0;background:var(--wine);color:var(--cream);font-family:Georgia,"Not
 button,a{font:inherit}
 .goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto;max-width:520px}
 .landing{min-height:100svh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#762a22 0,#401018 43%,#1b0509 100%)}
-.landing:before,.landing:after{content:"";position:absolute;inset:13px;border:1px solid #e7bd6280;pointer-events:none}
-.landing:after{inset:22px;border:1px solid #e7bd6238}
+.landing:before,.landing:after{content:"";position:absolute;inset:13px;border:1px solid #e7bd6280;pointer-events:none;animation:borderGlow 4s ease-in-out infinite}
+.landing:after{inset:22px;border:1px solid #e7bd6238;animation:borderGlow 4s ease-in-out infinite reverse}
 .landing-inner{position:relative;z-index:1;width:min(100%,760px)}
 .kicker{color:var(--gold2);letter-spacing:.22em;font:12px Arial,sans-serif;text-transform:uppercase}
-.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:glow 3s ease-in-out infinite alternate}
+.ganesh{display:block;width:min(72vw,290px);height:clamp(210px,42vh,340px);object-fit:contain;margin:14px auto 4px;border-radius:12px;filter:drop-shadow(0 0 16px #ffc65d);animation:ganeshWelcome 1.6s cubic-bezier(.2,.8,.2,1) both,glow 3s ease-in-out 1.6s infinite alternate}
 .ganesh-label{font-size:19px;color:var(--gold2)}
 .shlok{font-size:clamp(19px,4.4vw,29px);line-height:1.85;color:#ffe5a0;margin:24px auto;max-width:650px;text-shadow:0 2px 12px #ffb83e55}
 .primary{border:1px solid #fff0b1;background:linear-gradient(180deg,#ffe8a0,#c98a2e);color:#40100d;padding:15px 26px;border-radius:5px;font-weight:bold;box-shadow:0 0 22px #f6c65c80, inset 0 1px #fff8d9;cursor:pointer}
@@ -34,7 +34,9 @@ button,a{font:inherit}
 section{padding:52px 18px;text-align:center}
 .section-title{font-size:clamp(27px,5vw,40px);font-weight:500;color:var(--gold2);margin:0 0 10px}
 .section-sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#dfc28a}
-.frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#45101b;box-shadow:0 12px 40px #0008}
+.frame{max-width:760px;margin:26px auto;padding:9px;border:1px solid var(--gold);background:#45101b;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(38px) scale(.97);transition:opacity 1s ease,transform 1s ease;position:relative}
+.frame.revealed{opacity:1;transform:translateY(0) scale(1)}
+.frame:before{content:"";position:absolute;inset:3px;border:1px solid #ffe9ad66;pointer-events:none;animation:borderGlow 3s ease-in-out infinite}
 .frame img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
 .count-wrap,.music,.map{max-width:760px;margin:25px auto;padding:23px 15px;border:1px solid #e7bd6277;background:linear-gradient(135deg,#50131e,#2a080e)}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
@@ -55,10 +57,19 @@ section{padding:52px 18px;text-align:center}
 audio{width:min(100%,520px);margin-top:14px}
 footer{text-align:center;padding:35px 18px;border-top:1px solid #d8b56d66;color:var(--gold2)}
 .petal{position:fixed;top:-20px;z-index:5;pointer-events:none;color:#efb4a4;animation:fall linear infinite;opacity:.8}
+.gold-particle{position:fixed;top:-12px;z-index:4;pointer-events:none;color:#ffe29a;text-shadow:0 0 8px #ffd15a;animation:goldDrift linear infinite;opacity:0}
+.flower-burst{position:fixed;top:-35px;z-index:8;pointer-events:none;font-size:22px;animation:flowerFall 5s linear forwards;filter:drop-shadow(0 0 5px #ffd36b)}
+.count-wrap{box-shadow:0 0 0 1px #e7bd6222;animation:countGlow 4s ease-in-out infinite}
+@keyframes borderGlow{0%,100%{opacity:.45;box-shadow:0 0 4px #e7bd6244}50%{opacity:1;box-shadow:0 0 18px #e7bd62aa}}
+@keyframes ganeshWelcome{0%{opacity:0;transform:translateY(28px) scale(.82);filter:blur(5px) drop-shadow(0 0 0 #ffc65d)}70%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes goldDrift{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(35px,110vh,0) rotate(280deg)}}
+@keyframes flowerFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.7)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(540deg) scale(1.15)}}
+@keyframes countGlow{0%,100%{box-shadow:0 0 8px #e7bd6222}50%{box-shadow:0 0 24px #e7bd6255}}
 @keyframes glow{from{transform:scale(1);filter:drop-shadow(0 0 9px #ffc65d)}to{transform:scale(1.045);filter:drop-shadow(0 0 25px #ffd36b)}}
 @keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
 @media(max-width:560px){.events,.families{grid-template-columns:1fr}.countdown{gap:5px}.unit{padding:12px 1px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -153,17 +164,44 @@ updateCountdown();setInterval(updateCountdown,1000);
 
 document.getElementById("openInvite").addEventListener("click",()=>{
  document.getElementById("welcome").style.display="none";
+ flowerShower();
  const invitation=document.getElementById("invitation");invitation.classList.add("show");
  const audio=document.getElementById("weddingAudio");
  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
  window.scrollTo(0,0);
 });
 
-for(let i=0;i<16;i++){
- const p=document.createElement("span");p.className="petal";p.textContent="✦";
- p.style.left=Math.random()*100+"vw";p.style.animationDuration=(8+Math.random()*10)+"s";
- p.style.animationDelay=(-Math.random()*15)+"s";p.style.fontSize=(9+Math.random()*13)+"px";
+// Soft golden particles drifting across the invitation
+for(let i=0;i<34;i++){
+ const p=document.createElement("span");p.className="gold-particle";p.textContent=i%3===0?"✧":"•";
+ p.style.left=Math.random()*100+"vw";p.style.animationDuration=(9+Math.random()*13)+"s";
+ p.style.animationDelay=(-Math.random()*20)+"s";p.style.fontSize=(7+Math.random()*13)+"px";
  document.body.appendChild(p);
+}
+// A gentle decorative golden sparkle layer
+for(let i=0;i<12;i++){
+ const p=document.createElement("span");p.className="petal";p.textContent="✦";
+ p.style.left=Math.random()*100+"vw";p.style.animationDuration=(10+Math.random()*10)+"s";
+ p.style.animationDelay=(-Math.random()*15)+"s";p.style.fontSize=(8+Math.random()*12)+"px";
+ p.style.color="#e7bd62";document.body.appendChild(p);
+}
+// Reveal the couple photograph smoothly when it enters the screen
+const photoFrame=document.querySelector(".frame");
+if("IntersectionObserver" in window){
+ const photoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("revealed");photoObserver.unobserve(entry.target);}
+ }),{threshold:.18});photoObserver.observe(photoFrame);
+}else{photoFrame.classList.add("revealed");}
+// Flower shower when the invitation opens
+function flowerShower(){
+ const flowers=["🌸","🌼","🌺","🌹"];
+ for(let i=0;i<34;i++){
+  const f=document.createElement("span");f.className="flower-burst";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";f.style.setProperty("--drift",(Math.random()*180-90)+"px");
+  f.style.animationDelay=(Math.random()*1.8)+"s";f.style.animationDuration=(4+Math.random()*2)+"s";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),8000);
+ }
 }
 </script>
 </body>
