@@ -311,6 +311,34 @@ section>* , .hero>*{position:relative;z-index:1}
 @media(max-width:560px){.mandap-scene{height:265px}.mandap-post{bottom:18px}.mandap-backdrop{bottom:18px}.mandap-firepit{bottom:10px;transform:translateX(-50%) scale(.85)}.mandap-flame{bottom:48px;scale:.85}.mandap-drape{left:9%;right:9%}}
 @media(prefers-reduced-motion:reduce){.mandap-flame,.mandap-glow,.mandap-garland{animation:none!important}}
 
+
+/* Performance optimization */
+html { scroll-behavior: auto; }
+body:before, body:after { animation: none !important; box-shadow: none; }
+.ganesh { will-change: auto; filter: none; }
+#invitation.show { will-change: auto; }
+.frame { content-visibility: auto; contain-intrinsic-size: 420px; }
+img { max-width: 100%; height: auto; }
+@media (max-width: 768px) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .12s !important;
+    scroll-behavior: auto !important;
+  }
+  .ganesh, .mandap, .family-blessing, .frame,
+  .wedding-date-highlight, .monogram, .floating-diya,
+  #royalMandala, .garden-vine, .hero:before, .hero:after,
+  .thankyou:before, .thankyou:after, .ending-card:before, .ending-card:after {
+    filter: none !important;
+    will-change: auto !important;
+  }
+  .frame { opacity: 1 !important; transform: none !important; }
+  .timeline .event { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -318,7 +346,7 @@ section>* , .hero>*{position:relative;z-index:1}
  <div class="landing-inner">
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
   <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
-  <img class="ganesh" src="ganesh-ji.jpg" alt="श्री गणेश जी की दिव्य तस्वीर">
+  <img class="ganesh" src="ganesh-ji.jpg" alt="श्री गणेश जी की दिव्य तस्वीर" fetchpriority="high" decoding="async">
   <div class="ganesh-label">मंगलमूर्ति श्री गणेश जी की कृपा से</div>
   <div class="goldline"></div>
   <button class="primary" id="openInvite">✧ Tap to open ✧</button>
@@ -354,13 +382,13 @@ section>* , .hero>*{position:relative;z-index:1}
  </section>
 
  <section id="photo"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
-  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu"></div>
+  <h2 class="section-title">हमारी प्यारी यादें</h2><div class="section-sub">A SPECIAL MOMENT TO REMEMBER</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div><div class="frame"><img src="harsh-annu-photo.jpg" alt="Harsh and Annu" loading="lazy" decoding="async"></div>
  </section>
 
  <section id="music"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">शादी का संगीत</h2><div class="section-sub">A SONG FOR THE CELEBRATION</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
   <div class="music"><p>हमारी खुशियों के इस अवसर पर संगीत का आनंद लें।</p>
-   <audio id="weddingAudio" controls loop preload="auto" playsinline>
+   <audio id="weddingAudio" controls loop preload="none" playsinline>
     <source src="wedding-song.mp3" type="audio/mpeg">
    </audio>
    <p id="audioHint" class="section-sub">अगर गाना अपने आप न बजे, तो Play दबाएँ।</p>
@@ -450,7 +478,6 @@ updateCountdown();setInterval(updateCountdown,1000);
 
 document.getElementById("openInvite").addEventListener("click",()=>{
  document.getElementById("welcome").style.display="none";
- flowerShower();whitePetalShower();launchFlowerCannons(46);
  const invitation=document.getElementById("invitation");
  invitation.classList.add("show");
  const audio=document.getElementById("weddingAudio");
@@ -473,20 +500,7 @@ function whitePetalShower(){
  }
 }
 
-// Soft golden particles drifting across the invitation
-for(let i=0;i<34;i++){
- const p=document.createElement("span");p.className="gold-particle";p.textContent=i%3===0?"✧":"•";
- p.style.left=Math.random()*100+"vw";p.style.animationDuration=(9+Math.random()*13)+"s";
- p.style.animationDelay=(-Math.random()*20)+"s";p.style.fontSize=(7+Math.random()*13)+"px";
- document.body.appendChild(p);
-}
-// A gentle decorative golden sparkle layer
-for(let i=0;i<12;i++){
- const p=document.createElement("span");p.className="petal";p.textContent="✦";
- p.style.left=Math.random()*100+"vw";p.style.animationDuration=(10+Math.random()*10)+"s";
- p.style.animationDelay=(-Math.random()*15)+"s";p.style.fontSize=(8+Math.random()*12)+"px";
- p.style.color="#e7bd62";document.body.appendChild(p);
-}
+// Decorative particle layers disabled for performance.
 // Reveal the couple photograph smoothly when it enters the screen
 const photoFrame=document.querySelector(".frame");
 // Safety fallback: keep the couple photo visible even if scroll observation is unavailable
@@ -520,53 +534,11 @@ if(thankYouFooter && "IntersectionObserver" in window){
  setTimeout(()=>thankYouFooter.classList.add("cinematic-visible"),12000);
 }else if(thankYouFooter){thankYouFooter.classList.add("cinematic-visible");}
 
-// Gentle golden sparkles and animated decorative layers
-for(let i=0;i<18;i++){const sp=document.createElement("span");sp.className="sparkle";sp.textContent=i%2?"✧":"✦";sp.style.left=Math.random()*100+"vw";sp.style.animationDelay=(-Math.random()*8)+"s";sp.style.animationDuration=(7+Math.random()*7)+"s";sp.style.fontSize=(9+Math.random()*13)+"px";document.body.appendChild(sp);}
+// Cursor sparkles disabled for performance.
 
+// Decorative particle bursts disabled for smoother scrolling.
 
-// Gentle sparkle trail follows mouse, stylus or finger movement.
-let lastSparkAt=0;
-function sparkleAt(x,y){
- const now=Date.now();if(now-lastSparkAt<38)return;lastSparkAt=now;
- const el=document.createElement('span');el.className='cursor-spark';el.textContent=['✦','✧','❀','·'][Math.floor(Math.random()*4)];
- el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--sx',(Math.random()*54-27)+'px');el.style.setProperty('--sy',(Math.random()*-58-8)+'px');
- document.body.appendChild(el);setTimeout(()=>el.remove(),900);
-}
-document.addEventListener('pointermove',e=>sparkleAt(e.clientX,e.clientY),{passive:true});
-
-// A celebratory flower cannon fires from both lower corners.
-function launchFlowerCannons(count=36){
- const blooms=['🌸','🌼','🌺','🌹','❀','✿'];
- for(let i=0;i<count;i++){
-  const side=i%2===0?0:1, f=document.createElement('span');f.className='cannon-flower';f.textContent=blooms[Math.floor(Math.random()*blooms.length)];
-  f.style.setProperty('--x',(side?92:8)+'vw');f.style.setProperty('--y',(82+Math.random()*12)+'vh');
-  f.style.setProperty('--dx',((Math.random()-.5)*75+(side?-22:22))+'vw');f.style.setProperty('--dy',(-35-Math.random()*58)+'vh');
-  f.style.setProperty('--rot',(Math.random()*900-450)+'deg');f.style.setProperty('--dur',(2.4+Math.random()*2.3)+'s');
-  f.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),5700);
- }
-}
-
-// Give each ceremony its own floral bloom as it scrolls into view.
-const eventFlowerObserver=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){entry.target.classList.add('flower-active');launchFlowerCannons(10);eventFlowerObserver.unobserve(entry.target);}
-}),{threshold:.45}):null;
-document.querySelectorAll('.timeline .event').forEach(el=>{if(eventFlowerObserver)eventFlowerObserver.observe(el);else el.classList.add('flower-active');});
-
-// Grand fireworks finale when the thank-you section is reached.
-(function(){
- const canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
- let w=0,h=0,particles=[],raf=0,stopAt=0;
- function resize(){w=canvas.width=Math.max(1,innerWidth*devicePixelRatio);h=canvas.height=Math.max(1,innerHeight*devicePixelRatio);}
- addEventListener('resize',resize,{passive:true});resize();
- function burst(){
-  const x=(.12+Math.random()*.76)*w,y=(.12+Math.random()*.48)*h,hue=[38,45,350,18,0][Math.floor(Math.random()*5)];
-  for(let i=0;i<68;i++){const a=Math.PI*2*i/68+Math.random()*.08,sp=(1.2+Math.random()*4.2)*devicePixelRatio;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*35,max:100,hue,size:(1+Math.random()*2.3)*devicePixelRatio});}
- }
- function frame(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018*devicePixelRatio;p.vx*=.992;p.vy*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 95% 68%)`;ctx.shadowBlur=12*devicePixelRatio;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;
-  if(Date.now()<stopAt){if(Math.random()<.095)burst();raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);canvas.classList.remove('active');particles=[];cancelAnimationFrame(raf);}}
- function finale(){if(canvas.dataset.played)return;canvas.dataset.played='1';canvas.classList.add('active');stopAt=Date.now()+11500;for(let i=0;i<5;i++)setTimeout(burst,i*380);frame();}
- const footer=document.querySelector('.cinematic-ending');if(footer&&'IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){finale();obs.disconnect();}},{threshold:.25});obs.observe(footer);}
-})();
+// Canvas fireworks disabled to prevent frame drops on mobile devices.
 
 </script>
 </body>
