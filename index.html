@@ -512,6 +512,36 @@ section>* , .hero>*{position:relative;z-index:1}
 #invitation > .hero .diya-row{margin:0 auto}
 #invitation > .hero > .subtitle{margin:0;line-height:1.35}
 
+
+/* Compact vertical spacing while preserving all invitation content */
+#invitation .hero{padding:42px 18px 30px}
+#invitation .goldline{margin:11px auto}
+#invitation .monogram{margin:5px auto 9px}
+#invitation .diya-row{margin-top:9px}
+#invitation .hero h1{margin:9px 0}
+#invitation .date{margin:11px auto;padding:9px 20px}
+#invitation section{padding:34px 18px}
+#invitation .mandap{margin:14px auto 18px}
+#invitation .family-blessing{margin-top:20px;padding:17px 16px}
+#invitation .frame{margin:17px auto;padding:7px}
+#invitation .count-wrap,#invitation .music,#invitation .map{margin:17px auto;padding:17px 13px}
+#invitation .events,#invitation .families{margin:17px auto;gap:11px}
+#invitation .family-card{padding:18px 14px}
+#invitation .family-card p{margin:6px 0}
+#invitation .event{padding:17px 10px}
+#invitation footer{padding:25px 18px}
+#invitation .family-tree{margin:17px auto;padding:17px 12px}
+#invitation .welcome-card{margin:17px auto;padding:20px 16px}
+#invitation .wishes-card{margin:17px auto;padding:19px 16px}
+#invitation .thankyou{padding:30px 18px}
+#invitation .cinematic-ending{padding:40px 18px 46px!important;min-height:280px}
+@media(max-width:560px){
+ #invitation .hero{padding:32px 14px 24px}
+ #invitation section{padding:27px 14px}
+ #invitation .mandap{margin:10px auto 14px}
+ #invitation .family-card{padding:16px 12px}
+ #invitation .cinematic-ending{padding:32px 14px 38px!important;min-height:250px}
+}
 </style>
 </head>
 <body><div id="royalMandala" aria-hidden="true"></div><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="garden-vine left" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="garden-vine right" aria-hidden="true">❀<br>❦<br>✿<br>❧<br>❀</div><div class="floating-diya left" aria-hidden="true">🪔</div><div class="floating-diya right" aria-hidden="true">🪔</div>
@@ -663,23 +693,26 @@ openInviteButton.addEventListener("click",()=>{
  // Keep the lotus for exactly 4 seconds; hide Ganesh screen before the lotus fades
  // so the welcome screen can never flash back between the two scenes.
  setTimeout(()=>{
+  // Prepare the invitation and closed curtains underneath the fading lotus,
+  // so there is never an empty/blank screen between the two transitions.
   welcome.hidden=true;
+  const curtainStage=document.createElement("div");
+  curtainStage.className="curtain-stage";
+  curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';
+  document.body.appendChild(curtainStage);
+  const invitation=document.getElementById("invitation");
+  invitation.classList.add("show","invitation-opening");
   lotus.classList.add("lotus-leave");
+  const audio=document.getElementById("weddingAudio");
+  audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
+  window.scrollTo(0,0);
+  // As soon as the lotus fade completes, reveal the curtains directly.
   setTimeout(()=>{
    lotus.remove();
    flowerShower();whitePetalShower();launchFlowerCannons(46);
-   const curtainStage=document.createElement("div");
-   curtainStage.className="curtain-stage";
-   curtainStage.innerHTML='<div class="curtain-panel left"></div><div class="curtain-panel right"></div>';
-   document.body.appendChild(curtainStage);
-   const invitation=document.getElementById("invitation");
-   invitation.classList.add("show","invitation-opening");
    requestAnimationFrame(()=>requestAnimationFrame(()=>curtainStage.classList.add("open")));
-   const audio=document.getElementById("weddingAudio");
-   audio.play().then(()=>document.getElementById("audioHint").textContent="♪ संगीत चल रहा है").catch(()=>document.getElementById("audioHint").textContent="गाना शुरू करने के लिए ऊपर Play दबाएँ।");
-   window.scrollTo(0,0);
    setTimeout(()=>curtainStage.remove(),5700);
-  },750);
+  },700);
  },4000);
 });
 // Soft white floral petal shower when the invitation opens
