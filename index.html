@@ -97,6 +97,7 @@ section:before{left:18px}section:after{right:18px;transform:scaleX(-1)}
 .families{max-width:900px;margin:25px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .family-card{padding:24px 16px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
 .family-card h3{font-size:24px;font-weight:500;color:#805b20;margin:0 0 14px}
+.family-name{font-size:21px;font-weight:600;color:#805b20;margin:0 0 12px}
 .family-card p{margin:9px 0;color:#66502e;font-size:17px}
 .family-card strong{color:var(--gold)}
 .event{padding:22px 12px;border:1px solid #d8b56d88;background:linear-gradient(145deg,#fffdf8,#f1e5d0)}
@@ -503,6 +504,14 @@ section>* , .hero>*{position:relative;z-index:1}
 #welcome[hidden]{display:none!important}
 
 
+
+/* Gold-outline Ganesh blessing placed just below the toran, after the curtain reveal. */
+.toran-blessing{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:2px auto 8px;padding:2px 12px 7px;max-width:680px;color:#896321}
+.toran-ganesh-frame{width:clamp(76px,18vw,104px);height:clamp(76px,18vw,104px);display:grid;place-items:center;border:1px solid #c49a48;border-radius:50%;background:radial-gradient(circle,#fffdf5 0%,#f8edcf 72%,#ead49c 100%);box-shadow:0 0 0 4px #c49a4820,0 0 18px #c49a4840}
+.toran-ganesh-icon{width:88%;height:88%;fill:none;stroke:#a87928;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #e8cf8d)}
+.toran-shlok{margin:9px 0 0;font-family:inherit;font-size:clamp(14px,3.35vw,19px);font-weight:600;line-height:1.65;letter-spacing:.01em;color:#79551f;text-shadow:0 1px 0 #fff8e7}
+@media(max-width:560px){.toran-blessing{margin:0 auto 7px;padding:1px 8px 5px}.toran-shlok{font-size:clamp(13px,3.55vw,16px);line-height:1.6}}
+
 /* User-requested adjustment: tighten only the vertical spacing in the post-curtain invitation header */
 #invitation > .floral-toran{margin-bottom:0}
 #invitation > .hero{padding-top:0;padding-bottom:32px}
@@ -555,7 +564,7 @@ section>* , .hero>*{position:relative;z-index:1}
   <div class="kicker">|| श्री गणेशाय नमः ||</div>
   <div class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
   <img class="ganesh" src="ganesh-ji.jpg" alt="श्री गणेश जी की दिव्य तस्वीर">
-  <div class="ganesh-label">मंगलमूर्ति श्री गणेश जी की कृपा से</div>
+  <div class="ganesh-label">परम पिता परमेश्वर की असीम अनुकंपा से</div>
   <div class="goldline"></div>
   <button class="primary" id="openInvite">✧ Tap to open ✧</button>
  </div>
@@ -567,6 +576,19 @@ section>* , .hero>*{position:relative;z-index:1}
     <div class="toran-drops">
       <span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span><span>🌸<i>✿<br>❀<br>🌸</i></span><span>🌼<i>❀<br>✿<br>🌼</i></span>
     </div>
+  </div>
+  <div class="toran-blessing" aria-label="श्री गणेश जी का स्वर्णरेखा चित्र और मंगल श्लोक">
+    <div class="toran-ganesh-frame" aria-hidden="true">
+      <svg class="toran-ganesh-icon" viewBox="0 0 120 120" role="img" aria-label="स्वर्णरेखा में श्री गणेश जी">
+        <circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="47" stroke-dasharray="2 4"/>
+        <path d="M38 47c-8-7-17-5-20 2-3 8 5 15 15 13 6-1 10-6 12-12M82 47c8-7 17-5 20 2 3 8-5 15-15 13-6-1-10-6-12-12"/>
+        <path d="M43 39c1-12 8-19 17-19s16 7 17 19M47 38c-7 5-10 13-9 22 1 11 8 17 15 20v13h14V80c8-4 14-11 15-21 1-9-3-17-9-21"/>
+        <path d="M49 46c3-4 7-6 11-6s8 2 11 6M54 52h.5M66 52h.5M60 55c-3 5-4 9 0 11 3 2 7 0 8-3M60 66c-1 9-8 13-15 10-5-2-7-7-6-12M60 66c2 9 9 13 16 10 5-2 7-7 6-12"/>
+        <path d="M45 80c-9 5-13 13-13 21h56c0-8-4-16-13-21M52 91l8 8 8-8M60 20v-7M55 13h10"/>
+        <path d="M24 60l-7-4m79 4 7-4M60 7v-4M60 117v-4"/>
+      </svg>
+    </div>
+    <p class="toran-shlok">मङ्गलम् भगवान् विष्णुः, मङ्गलम् गरुडध्वजः।<br>मङ्गलम् पुण्डरीकाक्षः, मङ्गलाय तनो हरिः॥</p>
   </div>
   <header class="hero"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span><span class="floral-corner bl">❦</span><span class="floral-corner br">❦</span>
   <div class="goldline"></div>
@@ -587,15 +609,14 @@ section>* , .hero>*{position:relative;z-index:1}
 
  <section id="families"><span class="floral-corner tl">❀</span><span class="floral-corner tr">❀</span>
   <h2 class="section-title">दोनों परिवारों की ओर से स्नेहिल आमंत्रण</h2><div class="section-sub">WITH LOVE AND BLESSINGS FROM OUR FAMILIES</div><div class="floral-divider" aria-hidden="true">❀ ❦ ❀</div>
-  <div class="families">
-   <article class="family-card"><h3>वर पक्ष · Harsh</h3><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p></article>
-   <article class="family-card"><h3>वधू पक्ष · Annu</h3><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p></article>
+  <div class="families" style="grid-template-columns:minmax(0,1fr);max-width:760px">
+   <article class="family-card"><h3>चिरं.</h3><h4 class="family-name">Harsh Wardhan Singh</h4><p><strong>पिताजी:</strong> Kamakhya Singh</p><p><strong>माताजी:</strong> Premlata Devi</p><p><strong>ग्राम:</strong> टीपा, नौहट्टा, रोहतास (बिहार)</p></article>
+   <div class="blessing-ornament" style="font-size:24px;color:var(--gold);margin:2px auto">संग</div>
+   <article class="family-card"><h3>आयु.</h3><h4 class="family-name">Annu Singh</h4><p><strong>पिताजी:</strong> Vinod Singh</p><p><strong>माताजी:</strong> Bijanti Devi</p><p><strong>ग्राम:</strong> मोगलानी करमा, नबीनगर, औरंगाबाद (बिहार)</p></article>
   </div>
   <div class="family-blessing">
    <div class="blessing-ornament">❦ ✧ ❦</div>
-   <p>बड़ों के आशीर्वाद और अपनों के स्नेह से</p>
-   <h3>आप सपरिवार सादर आमंत्रित हैं</h3>
-   <p>आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बनाएगी।</p>
+   <p>दाम्पत्य सूत्र बंधन की मांगलिक बेला पर पधार कर अपने स्नेहिल आशीष-वर्षा से नव-दंपति को अभिसिंचित कर हमें गौरवान्वित करें।</p>
    <div class="blessing-ornament">❦ ✧ ❦</div>
   </div>
  </section>
