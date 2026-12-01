@@ -529,6 +529,8 @@ section>* , .hero>*{position:relative;z-index:1}
 #invitation .family-card{padding:18px 14px}
 #invitation .family-card p{margin:6px 0}
 #invitation .event{padding:17px 10px}
+/* Keep the decorative star ornament clear of event dates. */
+#invitation #events .timeline .event:before{top:-14px}
 /* Keep the decorative flower cluster above the first event date. */
 #invitation #events .event:first-child .event-flower{top:-34px}
 #invitation footer{padding:25px 18px}
